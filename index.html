@@ -217,6 +217,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .extra-avatar.sibling{background:#f5e7e7;color:#985b5b}
 
 .work-grid{align-items:stretch}.work-card{display:flex;flex-direction:column;gap:7px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}.work-card:hover{transform:translateY(-2px);border-color:var(--purple)}.work-card h3{margin:4px 0}.work-card p{margin:0 0 8px;color:var(--muted);font-size:14px}.work-category{font-size:11px;letter-spacing:1px;color:var(--purple);font-weight:bold}.work-badge{align-self:flex-start;padding:3px 9px;border-radius:20px;background:#eee8f5;color:#6c5985;font-size:11px;font-weight:bold}.work-badge.r18{background:#fae4e4;color:#a32929}.work-open{margin-top:auto;padding-top:10px;color:var(--purple);font-size:13px;font-weight:bold}.rating-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+.home-section-heading{margin-top:34px}.home-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-work-button{width:100%;text-align:left;font:inherit;cursor:pointer}.home-work-button:hover{transform:translateY(-2px);border-color:var(--purple)}@media(max-width:600px){.home-work-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -259,6 +261,12 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  <div class="card">
   <h3>読書について</h3>
   <p>「小説を読む」から章を選択してください。本文は章ごとに表示され、前後の章へ移動できます。</p>
+ </div>
+ <h2 class="home-section-heading">作品セレクト</h2>
+ <p class="sub">本編以外の小説も、ここから選べます。</p>
+ <div class="grid work-grid home-work-grid">
+  <button class="card work-card home-work-button nav-btn" data-page="if" type="button"><span class="work-category">ALTERNATE UNIVERSE</span><h3>IF作品</h3><p>設定が変わった、もうひとつのBoykisserたちの物語。</p><span class="work-open">IF作品を見る →</span></button>
+  <button class="card work-card home-work-button nav-btn" data-page="other" type="button"><span class="work-category">OTHER STORIES</span><h3>その他の作品</h3><p>Boykisser本編とは別の、ケモノが登場する小説。</p><span class="work-open">その他の作品を見る →</span></button>
  </div>
 </section>
 
