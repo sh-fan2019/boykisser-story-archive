@@ -1005,7 +1005,7 @@ renderList();
  if(!root) return;
  const products=[
   {id:"tea",name:"ミルクティー",price:15,desc:"甘くて温かいミルクティー。"},
-  {id:"specialMilk",name:"Boykisser特製ミルク",price:50,desc:"店の奥で作る、甘くて濃厚な特製ミルク。"},
+  {id:"specialMilk",name:"Boykisser特製ミルク",price:50,desc:"少し変わった匂いがして、白い毛がふわりと混ざっている不思議なミルク。"},
   {id:"ribbon",name:"ピンクのリボン",price:35,desc:"Boykisserの好きな色のリボン。"},
   {id:"cookie",name:"肉球クッキー",price:20,desc:"肉球の形をした焼き菓子。"},
   {id:"plush",name:"白猫のぬいぐるみ",price:60,desc:"ふわふわの白猫ぬいぐるみ。"},
@@ -1051,7 +1051,7 @@ renderList();
      say("shopGoodsResult","「あっ、それを買ってくれるの？ ちょっと待っててね！」");
      const buttons=$("shopProducts");if(buttons)buttons.querySelectorAll("button").forEach(x=>x.disabled=true);
      window.setTimeout(()=>{
-      say("shopGoodsResult","「お待たせ！店の奥で急いで用意してきたよ。ちょっと走ったから汗かいちゃった……はい、Boykisser特製ミルク！」");
+      say("shopGoodsResult","「お待たせ！店の奥で急いで用意してきたよ。ちょっと走ったから汗かいちゃった……はい、Boykisser特製ミルク！」<br><small>少し変わった匂いがする。よく見ると、白い毛が何本か混ざっている。</small>");
       if(buttons)buttons.querySelectorAll("button").forEach(x=>x.disabled=false);
      },2500);
     }else{
