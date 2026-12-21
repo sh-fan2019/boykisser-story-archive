@@ -534,6 +534,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
     <button class="shop-action-button" data-action="tea">一緒にお茶を飲む <small>10 C</small></button>
     <button class="shop-action-button" data-action="walk">店の外を一緒に散歩する <small>20 C</small></button>
     <button class="shop-action-button" data-action="gift">持ち物からプレゼントを渡す</button>
+    <button class="shop-action-button" data-action="rob">店のお金を強奪する <small>成功すればまとまったコイン。失敗すると罰金。</small></button>
+    <button class="shop-action-button" data-action="intimate">二人きりで親密な時間を過ごす <small>成人同士・同意のある非描写の交流。お礼のコインがもらえる（10分に1回）</small></button>
    </div>
   </div>
  </section>
@@ -1018,7 +1020,7 @@ renderList();
   flirt:["「えっ、急にそんなこと言う？……もう、調子狂っちゃうな」","「ふふ。そうやってからかうの、君の特権ってことにしておくよ」"],
   today:["「今日はけっこうご機嫌！君が来てくれたから、もっとね」","「ちょっと眠いけど元気だよ。お店番も悪くないね」"]
  };
- let save={coins:150,affinity:0,inventory:[],lastHelp:0};
+ let save={coins:150,affinity:0,inventory:[],lastHelp:0,lastIntimate:0};
  try{const old=JSON.parse(localStorage.getItem("boykisserShopSave_v1")||"null");if(old&&typeof old==="object")save={...save,...old};}catch(e){}
  const $=id=>document.getElementById(id);
  const safeSave=()=>{try{localStorage.setItem("boykisserShopSave_v1",JSON.stringify(save));}catch(e){}};
@@ -1090,6 +1092,21 @@ renderList();
   }else if(action.dataset.action==="gift"){
    if(!save.inventory.length){say("shopActionResult","「プレゼント？ふふ、気持ちだけでもうれしいよ。何か買ってきてくれたら、もっと喜ぶけどね」");return;}
    giveGift(0);return;
+  }else if(action.dataset.action==="rob"){
+   if(Math.random()<0.6){
+    const gain=30+Math.floor(Math.random()*41);save.coins+=gain;save.affinity=Math.max(0,save.affinity-3);
+    say("shopActionResult","「わっ！？ちょっと、何してるの！？……ああっ、お金持っていかれた！次は絶対に見つけるからね！」<br><small>隙を見て店の売上から"+gain+" Cを奪った。Boykisserの信頼が少し下がった。</small>");
+   }else{
+    const fine=Math.min(save.coins,15);save.coins-=fine;save.affinity=Math.max(0,save.affinity-5);
+    say("shopActionResult","「こらーっ！バレバレだよ！今回は見逃すけど、反省して！」<br><small>強奪に失敗。"+fine+" Cを弁償させられ、なかよし度も下がった。</small>");
+   }
+  }else if(action.dataset.action==="intimate"){
+   const now=Date.now();
+   if(now-save.lastIntimate<600000){
+    say("shopActionResult","「さっき二人でゆっくりしたばかりでしょ……？もう少し時間を空けようよ」");return;
+   }
+   save.lastIntimate=now;save.coins+=40;save.affinity+=4;
+   say("shopActionResult","「……今日は、もう少し君と二人で過ごしたいな」<br><small>二人はお互いの気持ちを確かめ、ゆっくり寄り添って過ごした。詳しいことは二人だけの秘密。しばらくして戻ると、Boykisserは照れた様子で40 Cを差し出した。</small><br>「これ、お礼。……また一緒に過ごしてくれる？」");
   }
   safeSave();refresh();
  });
