@@ -221,6 +221,34 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .home-section-heading{margin-top:34px}.home-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-work-button{width:100%;text-align:left;font:inherit;cursor:pointer}.home-work-button:hover{transform:translateY(-2px);border-color:var(--purple)}@media(max-width:600px){.home-work-grid{grid-template-columns:1fr}}
 
 .work-select-button{font:inherit;text-align:left;cursor:pointer;width:100%}.work-select-button:hover{transform:translateY(-2px);border-color:var(--purple)}.work-episodes{margin-top:12px}.work-episodes h3{margin:18px 0 4px}.list-back{border:1px solid var(--line);background:#faf8fc;border-radius:9px;padding:9px 13px;color:var(--purple);font-weight:bold;cursor:pointer}.work-episodes[hidden]{display:none}
+
+/* Boykisser shop */
+.shop-scene{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#fbf8ff,#fff)}
+.shopkeeper{display:flex;align-items:center;gap:20px;min-width:0}
+.shopkeeper img{width:118px;height:150px;object-fit:contain;flex:none}
+.shopkeeper h3{margin:3px 0}.shopkeeper p{margin:3px 0 8px;color:var(--muted)}
+.shop-wallet{display:grid;gap:2px;text-align:right;white-space:nowrap;padding:12px 17px;border-radius:14px;background:#f0eaf6;color:#6c5985}
+.shop-wallet strong{font-size:24px}.shop-affection{font-size:12px}
+.shop-tabs{display:flex;gap:8px;margin:18px 0;overflow-x:auto}
+.shop-tab{border:1px solid var(--line);border-radius:10px;background:white;padding:11px 20px;color:var(--muted);font-weight:bold;cursor:pointer;white-space:nowrap}
+.shop-tab.active{background:var(--pale);border-color:#d8c9e7;color:var(--purple)}
+.shop-panel{display:none}.shop-panel.active{display:block}
+.shop-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-action-button{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.shop-action-button:hover{border-color:var(--purple);background:#fcfaff}
+.shop-action-button small{display:block;color:var(--muted);font-size:11px}
+.shop-dialogue{border:1px solid #e5d9ee;background:#f8f3fb;border-radius:14px;padding:18px 20px;margin:14px 0;line-height:1.9}
+.shop-dialogue b{color:#75588f}.shop-dialogue p{margin:5px 0 0}
+.shop-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shop-product{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
+.shop-product h4{margin:0 0 4px}.shop-product p{margin:4px 0 12px;color:var(--muted);font-size:13px}
+.shop-product button,.shop-inventory button{border:0;border-radius:8px;background:var(--purple);color:white;padding:8px 13px;font-weight:bold;cursor:pointer}
+.shop-product button:disabled{opacity:.4;cursor:not-allowed}
+.shop-inventory{display:flex;flex-wrap:wrap;gap:9px}
+.inventory-item{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#faf8fc;display:flex;align-items:center;gap:8px}
+.inventory-item button{font-size:11px;padding:6px 9px}
+.shop-footnote{font-size:11px;color:var(--muted)}
+@media(max-width:650px){.shop-scene{align-items:flex-start;flex-direction:column}.shopkeeper img{width:92px;height:122px}.shop-wallet{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}.shop-options,.shop-products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -242,6 +270,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
   <button class="nav-btn" data-page="timeline">年表</button>
   <button class="nav-btn" data-page="if">IF作品</button>
   <button class="nav-btn" data-page="other">その他の作品</button>
+  <button class="nav-btn" data-page="shop">SHOP</button>
  </div>
 </nav>
 
@@ -463,6 +492,50 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  <div class="card work-episodes" id="if01" hidden><button class="list-back" type="button" data-work-back="ifWorkSelect">← IF作品一覧へ戻る</button><h3>人間の欲望が強かったら</h3><p class="muted">この作品の話数</p><div class="chapter-list"><a class="chapter-button" href="if/01/"><span class="chapter-no">01</span><span>抑えきれない気持ち</span></a></div></div>
  <div class="card work-episodes" id="if02" hidden><button class="list-back" type="button" data-work-back="ifWorkSelect">← IF作品一覧へ戻る</button><h3>人間もケモノだったら</h3><p class="muted">この作品の話数</p><div class="chapter-list"><a class="chapter-button" href="if/02/"><span class="chapter-no">01</span><span>同じ耳、違う尻尾</span></a></div></div>
  <div class="card work-episodes" id="if03" hidden><button class="list-back" type="button" data-work-back="ifWorkSelect">← IF作品一覧へ戻る</button><h3>兄弟が優しかったら</h3><p class="muted">この作品の話数</p><div class="chapter-list"><a class="chapter-button" href="if/03/"><span class="chapter-no">01</span><span>もう一度、話すために</span></a></div></div>
+</section>
+<section class="page" id="shop">
+ <h2>Boykisserのお店</h2>
+ <p class="sub">Boykisserが自分で切り盛りしている、小さなお店。話したり、買い物をしたり、一緒に行動したりできます。</p>
+ <div class="shop-scene card">
+  <div class="shopkeeper">
+   <img src="assets/boykisser-standing.svg" alt="店主のBoykisser">
+   <div><span class="work-category">SHOPKEEPER</span><h3>Boykisser</h3><p>「いらっしゃい！今日は何をする？見るだけでも歓迎だよ」</p><span class="pill">店主</span><span class="pill">猫系ケモノ</span></div>
+  </div>
+  <div class="shop-wallet"><span>所持コイン</span><strong><span id="shopCoins">150</span> C</strong><span class="shop-affection">なかよし度：<b id="shopAffinity">0</b></span></div>
+ </div>
+ <div class="shop-tabs" role="tablist" aria-label="お店のメニュー">
+  <button class="shop-tab active" type="button" data-shop-tab="talk">会話する</button>
+  <button class="shop-tab" type="button" data-shop-tab="goods">商品を買う</button>
+  <button class="shop-tab" type="button" data-shop-tab="action">行動する</button>
+ </div>
+ <section class="shop-panel active" id="shop-talk">
+  <div class="card"><h3>Boykisserとおしゃべり</h3><p class="muted">話題を選ぶと、Boykisserが返事をしてくれます。</p>
+   <div class="shop-options">
+    <button class="shop-action-button" data-talk="greeting">「こんにちは」と挨拶する</button>
+    <button class="shop-action-button" data-talk="shop">お店について聞く</button>
+    <button class="shop-action-button" data-talk="favorite">好きなものを聞く</button>
+    <button class="shop-action-button" data-talk="flirt">ちょっとからかってみる</button>
+    <button class="shop-action-button" data-talk="today">今日の気分を聞く</button>
+   </div>
+  </div>
+  <div class="shop-dialogue" id="shopDialogue" aria-live="polite"><b>Boykisser</b><p>「ゆっくりしていってね。何か聞きたいことある？」</p></div>
+ </section>
+ <section class="shop-panel" id="shop-goods" hidden>
+  <div class="card"><h3>商品棚</h3><p class="muted">買った商品は持ち物に追加されます。プレゼントできる商品もあります。</p><div class="shop-products" id="shopProducts"></div></div>
+  <div class="card"><h3>持ち物</h3><div id="shopInventory" class="shop-inventory">まだ何も持っていません。</div></div>
+ </section>
+ <section class="shop-panel" id="shop-action" hidden>
+  <div class="card"><h3>何をする？</h3><p class="muted">お店の中でBoykisserと一緒に行動できます。</p>
+   <div class="shop-options">
+    <button class="shop-action-button" data-action="help">お店の手伝いをする <small>お礼にコインがもらえる（5分に1回）</small></button>
+    <button class="shop-action-button" data-action="tea">一緒にお茶を飲む <small>10 C</small></button>
+    <button class="shop-action-button" data-action="walk">店の外を一緒に散歩する <small>20 C</small></button>
+    <button class="shop-action-button" data-action="gift">持ち物からプレゼントを渡す</button>
+   </div>
+   <div id="shopActionResult" class="shop-dialogue" aria-live="polite"><b>Boykisser</b><p>「何して遊ぶ？君の好きなことでいいよ」</p></div>
+  </div>
+ </section>
+ <p class="shop-footnote">※コイン・持ち物・なかよし度は、この端末のブラウザに保存されます。ブラウザのデータを消すとリセットされます。</p>
 </section>
 <section class="page" id="other">
  <h2>その他の作品</h2>
