@@ -513,6 +513,21 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  <section class="shop-panel active" id="shop-talk">
   <div class="card"><h3>Boykisserとおしゃべり</h3><p class="muted">話題を選ぶと、Boykisserが返事をしてくれます。</p>
    <div class="shop-dialogue" id="shopDialogue" aria-live="polite"><b>Boykisser</b><p>「ゆっくりしていってね。何か聞きたいことある？」</p></div>
+   <div class="shop-ai-chat" style="margin:16px 0;padding:14px;border:1px solid #e5d9ee;border-radius:13px;background:#fcfaff">
+    <h4 style="margin:0 0 6px">AI Boykisserと自由に会話</h4>
+    <p class="shop-footnote">接続先Worker URLを設定すると、自由入力で会話できます。会話履歴と親密度はこの端末に保存されます。</p>
+    <details style="margin:8px 0"><summary style="cursor:pointer;color:#8068a9;font-size:13px">AI接続設定</summary>
+     <label for="shopAiEndpoint" style="display:block;font-size:12px;margin:8px 0 4px">Cloudflare Worker URL</label>
+     <input id="shopAiEndpoint" type="url" placeholder="https://xxxx.workers.dev" style="width:100%;padding:10px;border:1px solid #e7e1ec;border-radius:8px">
+     <button type="button" id="shopAiSaveEndpoint" class="shop-action-button" style="margin-top:8px">接続先を保存</button>
+    </details>
+    <div id="shopAiHistory" aria-live="polite" style="max-height:260px;overflow:auto;margin:12px 0;display:grid;gap:8px"></div>
+    <form id="shopAiForm" style="display:flex;gap:8px">
+     <input id="shopAiInput" type="text" maxlength="500" placeholder="Boykisserに話しかける…" autocomplete="off" style="flex:1;min-width:0;padding:11px;border:1px solid #e7e1ec;border-radius:9px">
+     <button type="submit" class="shop-product button" style="border:0;border-radius:9px;background:#8068a9;color:white;padding:10px 14px;font-weight:bold">送信</button>
+    </form>
+    <p id="shopAiStatus" class="shop-footnote" role="status">AI未接続。接続先を設定すると会話できます。</p>
+   </div>
    <div class="shop-options">
     <button class="shop-action-button" data-talk="greeting">「こんにちは」と挨拶する</button>
     <button class="shop-action-button" data-talk="shop">お店について聞く</button>
@@ -1162,6 +1177,47 @@ renderList();
    say("shopActionResult","「……今日は、もう少し君と二人で過ごしたいな」<br><small>二人はお互いの気持ちを確かめ、ゆっくり寄り添って過ごした。詳しいことは二人だけの秘密。しばらくして戻ると、Boykisserは照れた様子で40 Cを差し出した。</small><br>「これ、お礼。……また一緒に過ごしてくれる？」");
   }
   safeSave();refresh();
+ });
+ // Gemini AI chat: API key is kept only in the Cloudflare Worker.
+ const aiEndpointInput=$("shopAiEndpoint"), aiStatus=$("shopAiStatus"), aiHistory=$("shopAiHistory");
+ let aiEndpoint=localStorage.getItem("boykisserAiWorkerUrl")||"";
+ let aiMessages=[];
+ try{aiMessages=JSON.parse(localStorage.getItem("boykisserAiHistory_v1")||"[]");if(!Array.isArray(aiMessages))aiMessages=[];}catch(e){aiMessages=[];}
+ if(aiEndpointInput)aiEndpointInput.value=aiEndpoint;
+ const renderAiHistory=()=>{
+  if(!aiHistory)return;aiHistory.innerHTML="";
+  aiMessages.slice(-16).forEach(m=>{
+   const box=document.createElement("div");box.style.cssText="padding:9px 11px;border-radius:10px;line-height:1.7;white-space:pre-wrap;font-size:13px;background:"+(m.role==="user"?"#eee8f5":"#fff")+";border:1px solid #e7e1ec";
+   const who=document.createElement("b");who.textContent=m.role==="user"?"あなた":"Boykisser";
+   const body=document.createElement("div");body.textContent=m.text;box.append(who,body);aiHistory.append(box);
+  });
+  aiHistory.scrollTop=aiHistory.scrollHeight;
+ };
+ renderAiHistory();
+ $("shopAiSaveEndpoint")?.addEventListener("click",()=>{
+  const value=(aiEndpointInput.value||"").trim();
+  if(value&&!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s]*)?$/i.test(value)){aiStatus.textContent="Worker URLの形式を確認してね。";return;}
+  aiEndpoint=value;localStorage.setItem("boykisserAiWorkerUrl",value);aiStatus.textContent=value?"接続先を保存したよ。メッセージを送ってみて！":"接続先を消去したよ。";
+ });
+ $("shopAiForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();const input=$("shopAiInput");const message=input.value.trim();if(!message)return;
+  if(!aiEndpoint){aiStatus.textContent="先に「AI接続設定」からCloudflare Worker URLを保存してね。";return;}
+  if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s]*)?$/i.test(aiEndpoint)){aiStatus.textContent="Worker URLが正しくないみたい。";return;}
+  input.value="";aiMessages.push({role:"user",text:message});aiMessages=aiMessages.slice(-16);renderAiHistory();aiStatus.textContent="Boykisserが考え中…";
+  const submit=e.submitter; if(submit)submit.disabled=true;
+  try{
+   const response=await fetch(aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    message,history:aiMessages.slice(0,-1),affinity:save.affinity,coins:save.coins,
+    inventory:save.inventory.map(id=>products.find(p=>p.id===id)?.name).filter(Boolean)
+   })});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"AIとの通信に失敗したよ。");
+   const answer=String(data.reply||"……ごめん、うまく言葉にできなかった。").slice(0,1800);
+   aiMessages.push({role:"model",text:answer});aiMessages=aiMessages.slice(-16);
+   localStorage.setItem("boykisserAiHistory_v1",JSON.stringify(aiMessages));
+   save.affinity+=1;safeSave();refresh();renderAiHistory();aiStatus.textContent="会話できたよ。親密度 +1";
+  }catch(err){
+   aiMessages.pop();renderAiHistory();aiStatus.textContent="接続エラー："+(err.message||"Workerの設定を確認してね。");input.value=message;
+  }finally{if(submit)submit.disabled=false;}
  });
  renderProducts();refresh();
  root.querySelectorAll(".shop-panel").forEach((p,i)=>{p.hidden=i!==0;p.classList.toggle("active",i===0);});
