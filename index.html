@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boykisserと俺の物語</title>
+<style>
+:root {
+  --bg:#f5f3f8;
+  --paper:#fff;
+  --ink:#302b38;
+  --muted:#817989;
+  --purple:#8068a9;
+  --pale:#eee8f5;
+  --line:#e7e1ec;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Yu Gothic",Meiryo,system-ui,sans-serif;
+  line-height:2;
+}
+header{
+  padding:65px 22px 48px;
+  background:linear-gradient(135deg,#eee9f4,#faf7fa);
+  border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1050px;margin:auto}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--purple)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.4;margin:12px 0}
+header p{color:var(--muted);max-width:650px}
+nav{
+  position:sticky;top:0;z-index:5;
+  background:#ffffffed;border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1050px;margin:auto;padding:9px 14px;
+  display:flex;gap:8px;overflow-x:auto;
+}
+.nav-btn{
+  border:0;background:transparent;color:var(--muted);
+  padding:9px 16px;border-radius:9px;white-space:nowrap;
+  cursor:pointer;font-weight:bold;
+}
+.nav-btn.active{background:var(--pale);color:var(--purple)}
+main{max-width:1050px;margin:30px auto;padding:0 18px 70px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:25px;margin:0 0 8px}
+h3{font-size:18px}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:17px;padding:22px;margin-bottom:16px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.profile{display:flex;gap:17px;align-items:center}
+.portrait{
+  width:82px;height:100px;flex:none;border-radius:13px;
+  background:linear-gradient(145deg,#f2edf7,#faf7fa);
+  border:1px solid var(--line);display:grid;place-items:center;
+  color:#a69bb2;font-size:12px;
+}
+.profile h3{margin:0}
+.muted{color:var(--muted)}
+.pill{
+  display:inline-block;background:var(--pale);color:#6c5985;
+  padding:3px 10px;border-radius:20px;font-size:12px;margin:3px;
+}
+.chapter-list{display:flex;flex-direction:column;gap:8px}
+.chapter-button{
+  width:100%;text-align:left;background:white;
+  border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;cursor:pointer;color:var(--ink);
+  display:flex;gap:15px;align-items:center;
+}
+.chapter-button:hover,.chapter-button.selected{
+  border-color:var(--purple);background:#faf8fc;
+}
+.chapter-no{color:var(--purple);font-size:12px;min-width:30px}
+.reader{
+  background:white;border:1px solid var(--line);
+  border-radius:18px;padding:clamp(20px,5vw,48px);
+}
+.reader h2{font-size:25px;margin-bottom:5px}
+.reader .chapter-meta{color:var(--muted);font-size:12px;margin-bottom:28px}
+.story-text{font-size:16px;line-height:2.35;white-space:normal}
+.story-text p{margin:0 0 1.4em}
+.dialogue{margin-left:0}
+.speaker{font-weight:bold;color:#70588d}
+.reader-controls{
+  display:flex;justify-content:space-between;gap:10px;
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--line);
+}
+.reader-controls button{
+  border:1px solid var(--line);background:#faf8fc;
+  border-radius:10px;padding:10px 17px;cursor:pointer;
+}
+.reader-controls button:disabled{opacity:.35;cursor:not-allowed}
+.search{
+  width:100%;padding:13px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:15px;font-size:15px;
+}
+.timeline{border-left:2px solid var(--line);padding-left:23px;margin-left:8px}
+.event{margin-bottom:25px;position:relative}
+.event:before{
+  content:"";position:absolute;left:-30px;top:10px;
+  width:11px;height:11px;border-radius:50%;background:var(--purple);
+}
+.event h3{margin:0}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .card{padding:17px}
+ .story-text{font-size:15px}
+}
+
+#sound-control{position:fixed;right:18px;bottom:18px;z-index:20;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 16px;box-shadow:0 5px 20px #302b3818;cursor:pointer;font-weight:bold}
+#sound-control:hover{background:var(--pale)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="kicker">CHARACTER AND STORY ARCHIVE</div>
+  <h1>Boykisserと俺の物語</h1>
+  <p>二人が出会い、家族のように過ごし、やがて互いを大切な存在として選ぶまでの記録。</p>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-inner">
+  <button class="nav-btn active" data-page="home">トップ</button>
+  <button class="nav-btn" data-page="characters">人物設定</button>
+  <button class="nav-btn" data-page="story">小説を読む</button>
+  <button class="nav-btn" data-page="timeline">年表</button>
+  <button class="nav-btn" data-page="if">IF設定</button>
+ </div>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+ <h2>作品資料室</h2>
+ <p class="sub">本編と別世界線の設定を整理したアーカイブ。</p>
+ <div class="grid">
+  <div class="card">
+   <h3>作品について</h3>
+   <p>人間の主人公と、白い毛並みを持つ男性ケモノ・Boykisserの物語。</p>
+   <p>幼い頃の出会いから長い年月を経て、二人が互いの気持ちを確かめていく。</p>
+  </div>
+  <div class="card">
+   <h3>本編の時間軸</h3>
+   <p>出会い、幼少期、思春期、成人後、兄弟との再会、恋人関係、二人だけの結婚。</p>
+  </div>
+ </div>
+ <div class="card">
+  <h3>読書について</h3>
+  <p>「小説を読む」から章を選択してください。本文は章ごとに表示され、前後の章へ移動できます。</p>
+ </div>
+</section>
+
+<section class="page" id="characters">
+ <h2>人物設定</h2>
+ <p class="sub">本編で共通する基本設定。</p>
+ <div class="grid">
+  <div class="card">
+   <div class="profile">
+    <div class="portrait">立ち絵スペース</div>
+    <div><h3>Boykisser</h3><span class="muted">男性・ケモノ</span></div>
+   </div>
+   <p>白い毛並み、猫耳、尻尾を持つ小柄で華奢な男性。女性的で可愛い服装を好む。</p>
+   <p>明るく、からかい好き。親しい相手にはよくハグをする。猫らしさは耳や尻尾、仕草で表現し、猫語は使わない。</p>
+   <p>幼少期は素直で控えめ。成人後は軽口や少し際どい冗談も言うようになる。</p>
+   <span class="pill">白い毛並み</span><span class="pill">猫耳</span><span class="pill">尻尾</span><span class="pill">femboy</span>
+  </div>
+  <div class="card">
+   <div class="profile">
+    <div class="portrait">立ち絵スペース</div>
+    <div><h3>俺</h3><span class="muted">人間・主人公</span></div>
+   </div>
+   <p>名前は設定されていない。一人称は「俺」。幼い頃に両親を亡くしている。</p>
+   <p>特別に完璧な人物ではなく、困惑したり、怒ったり、照れたりする普通の人間。</p>
+  </div>
+ </div>
+ <div class="card">
+  <h3>兄弟</h3>
+  <p>Boykisserの過去を知る存在。再会時には服装や生き方を嘲笑し、過去の被害についても侮辱的に話す。主人公とはその場で初めて会う。</p>
+  <p>兄弟の台詞は、必ず「兄」「弟」など話者を明記する。</p>
+ </div>
+</section>
+
+<section class="page" id="story">
+ <h2>小説を読む</h2>
+ <p class="sub">章を選択すると本文が表示されます。</p>
+ <input class="search" id="search" placeholder="章タイトルを検索">
+ <div class="grid">
+  <div class="chapter-list" id="chapterList"></div>
+  <article class="reader">
+   <h2 id="readerTitle">章を選んでください</h2>
+   <div class="chapter-meta" id="readerMeta">STORY ARCHIVE</div>
+   <div class="story-text" id="readerText">
+    左側の章一覧から読みたい章を選択してください。
+   </div>
+   <div class="reader-controls">
+    <button id="prev">前の章</button>
+    <button id="next">次の章</button>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="page" id="timeline">
+ <h2>関係性年表</h2>
+ <p class="sub">二人の関係が変化していく順番。</p>
+ <div class="card timeline">
+  <div class="event"><h3>雨の日の出会い</h3><p>路地裏でBoykisserを見つけ、パンと上着を渡す。</p></div>
+  <div class="event"><h3>病院へ向かう</h3><p>本人の意思を確かめながら、ケモノを診察できる病院へ連れていく。</p></div>
+  <div class="event"><h3>病院での診察</h3><p>脱水や栄養不足、冷えの治療を受ける。医師は本人の秘密を守る。</p></div>
+  <div class="event"><h3>見舞いの日々</h3><p>本や食べ物を持って通い、少しずつ信頼を築く。</p></div>
+  <div class="event"><h3>名前を聞く</h3><p>「Boykisser」と呼ばれていることを知る。</p></div>
+  <div class="event"><h3>退院後の居場所</h3><p>必要な支援と手続きを経て、安心して暮らせる場所を整える。</p></div>
+  <div class="event"><h3>一緒の生活</h3><p>同じ家で暮らし始め、日常を少しずつ共有する。</p></div>
+  <div class="event"><h3>好きな服</h3><p>可愛い服を自分で選び、好みを隠さなくなる。</p></div>
+  <div class="event"><h3>毛並みを撫でる</h3><p>主人公が頭を撫で、Boykisserは照れながらも嫌がらない。</p></div>
+  <div class="event"><h3>家族のような毎日</h3><p>友達であり、家族のような関係を築く。恋愛感情はまだない。</p></div>
+  <div class="event"><h3>思春期</h3><p>それぞれ成長し、互いに知らない時間や秘密も増えていく。</p></div>
+  <div class="event"><h3>成人</h3><p>二人とも大人になり、関係性にも少しずつ変化が生まれる。</p></div>
+  <div class="event"><h3>兄弟との再会</h3><p>Boykisserが過去を知る兄弟と偶然再会する。</p></div>
+  <div class="event"><h3>隠していた過去</h3><p>兄弟の侮辱によって、Boykisserが隠していた過去が明かされる。</p></div>
+  <div class="event"><h3>冗談のない抱擁</h3><p>その夜、Boykisserは主人公に抱きついて泣く。</p></div>
+  <div class="event"><h3>いつものハグ</h3><p>数日後、いつものハグが二人にとって違う意味を持ち始める。</p></div>
+  <div class="event"><h3>互いの気持ち</h3><p>成人した二人が恋愛感情を確かめ、交際を始める。</p></div>
+  <div class="event"><h3>恋人としての日々</h3><p>キスを交わし、互いのペースを大切にしながら過ごす。</p></div>
+  <div class="event"><h3>ソファの夜</h3><p>二人が初めて一緒に過ごす夜。舞台は寝室ではなくリビングのソファ。</p></div>
+  <div class="event"><h3>二人だけの結婚</h3><p>指輪を交換し、法的な婚姻とは別に二人だけの誓いを交わす。</p></div>
+ </div>
+</section>
+
+<section class="page" id="if">
+ <h2>IF設定集</h2>
+ <p class="sub">本編とは別の世界線。</p>
+ <div class="grid">
+  <div class="card">
+   <h3>スクール水着IF</h3>
+   <p>成人したBoykisserが紺色のスクール水着を着てみる別世界線。白い毛並みや耳、尻尾は通常どおり。</p>
+  </div>
+  <div class="card">
+   <h3>お気に入りの服</h3>
+   <p>リボンやフリルのある服、ゆったりしたパーカーなどを楽しむ。</p>
+  </div>
+  <div class="card">
+   <h3>ソファで映画鑑賞</h3>
+   <p>主人公に寄りかかって映画を見る。映画より主人公の反応を気にしている。</p>
+  </div>
+  <div class="card">
+   <h3>もふもふタイム</h3>
+   <p>主人公が頭や首まわりの毛を撫でる。Boykisserは恥ずかしそうに赤面しながら「や、やめろよー笑」と言う。</p>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer>Boykisserと俺の物語｜STORY ARCHIVE</footer>
+
+<script>
+const pages=document.querySelectorAll(".page");
+const navButtons=document.querySelectorAll(".nav-btn");
+
+navButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  navButtons.forEach(b=>b.classList.remove("active"));
+  pages.forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById(button.dataset.page).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+
+/*
+  本文データ
+  新しい章は chapters 配列に追加する。
+*/
+const chapters=[
+{
+ title:"雨の中にいた少年",
+ text:`
+ <p>その日は、朝からずっと雨が降っていた。</p>
+ <p>傘を持って出なかったことを後悔しながら、俺は家へ帰る道を急いでいた。道路の端には水たまりができ、車が通るたびに濁った水が跳ねている。</p>
+ <p>近道をしようと細い路地に入ったとき、壁際に小さな影があるのに気づいた。</p>
+ <p>最初は捨てられた荷物かと思った。けれど、少し近づくと、その影がゆっくり動いた。</p>
+ <p>白い毛。頭の上には猫の耳。体の横には、濡れて重そうな尻尾が見えた。</p>
+ <p>ケモノの男の子だった。</p>
+ <p>服はひどく汚れていて、雨を吸って重そうだった。毛も泥で固まり、身体を小さく丸めている。顔を上げた目は、俺を見るなり怯えたように揺れた。</p>
+ <p><b>Boykisser</b>「……来ないで」</p>
+ <p>俺は足を止めた。</p>
+ <p>「ごめん。近づかないよ」</p>
+ <p>男の子は壁に背中を押しつけた。耳がぴたりと伏せられる。</p>
+ <p><b>Boykisser</b>「怒られるから……」</p>
+ <p>「誰に？」</p>
+ <p>返事はなかった。聞かれたくないことだったのかもしれない。</p>
+ <p>俺は手に持っていたパンを見た。昼に買ったものが一つ残っている。</p>
+ <p>「これ、食べる？」</p>
+ <p>男の子はパンと俺の顔を交互に見た。すぐには手を伸ばさない。</p>
+ <p>「いらなかったらいいよ。俺、ここに置いて離れるから」</p>
+ <p>パンを地面の乾いた場所に置き、数歩下がった。</p>
+ <p>しばらくして、男の子の手が伸びた。パンを拾うと、壊れ物を扱うように両手で包んだ。</p>
+ <p>「寒いだろ。これも使って」</p>
+ <p>俺は上着を脱いで、パンから少し離れた場所に置いた。</p>
+ <p><b>Boykisser</b>「……いいの？」</p>
+ <p>「うん。俺は家が近いから」</p>
+ <p>男の子は上着を見つめた。やがて、震える手でそれを引き寄せた。</p>
+ <p>そのとき、俺はこの子をこのままにして帰ってはいけないと思った。</p>
+ <p>「病院に行こう。濡れてるし、寒そうだ」</p>
+ <p><b>Boykisser</b>「いやだ……」</p>
+ <p>「無理やり連れていったりしない。ちゃんと説明するよ」</p>
+ <p>男の子は黙っていた。俺は少し離れた場所でしゃがみ、スマートフォンを取り出した。</p>
+ <p>ケモノを診察できる病院を探して連絡する。事情を説明すると、すぐに来るように言われた。</p>
+ <p>「病院の人が迎えてくれるって。俺も一緒に行く」</p>
+ <p>男の子は、俺の顔をじっと見た。</p>
+ <p><b>Boykisser</b>「……途中で帰らない？」</p>
+ <p>「帰らないよ」</p>
+ <p>その返事を聞いて、男の子はようやく小さくうなずいた。</p>
+ <p>雨の中、俺たちは病院へ向かった。</p>
+ `
+},
+{
+ title:"病院の明かり",
+ text:`
+ <p>病院に着くと、受付の人がすぐにタオルを持ってきてくれた。</p>
+ <p>男の子は知らない場所に入ることを怖がっていた。俺の服の袖をつまみ、離れようとしない。</p>
+ <p>「ここにいるよ」</p>
+ <p><b>Boykisser</b>「本当に？」</p>
+ <p>「うん。呼ばれたら一緒に行く」</p>
+ <p>診察室では、医師が男の子の目線に合わせて話しかけた。</p>
+ <p><b>医師</b>「こんにちは。今日は身体の具合を確認するね。嫌なことを無理にしたりしないよ。触る前には必ず説明するからね」</p>
+ <p>男の子は小さくうなずいた。</p>
+ <p>診察の結果、脱水や栄養不足、冷えが見つかった。古い傷もあったが、詳しいことを俺に説明することはなかった。</p>
+ <p>医師は俺に、本人のプライバシーに関わることは本人の許可なく話せないと説明した。</p>
+ <p>「今は休ませてあげてください。詳しい話は、本人が話せると思ったときで構いません」</p>
+ <p>俺はそれ以上聞かなかった。</p>
+ <p>病室に戻ると、男の子はベッドの上で毛布を握っていた。</p>
+ <p>「大丈夫？」</p>
+ <p><b>Boykisser</b>「……うん。ちょっと疲れた」</p>
+ <p>「何か食べられそう？」</p>
+ <p><b>Boykisser</b>「少しなら」</p>
+ <p>俺は病院の人に頼んで、食べやすいものを用意してもらった。</p>
+ <p>男の子はゆっくり食べた。急がなくていいと伝えると、少しだけ表情がやわらいだ。</p>
+ <p>帰る時間になっても、男の子は俺の袖を離さなかった。</p>
+ <p><b>Boykisser</b>「明日も来る？」</p>
+ <p>「来るよ」</p>
+ <p><b>Boykisser</b>「約束？」</p>
+ <p>「約束」</p>
+ <p>その言葉を聞いて、男の子はようやく目を閉じた。</p>
+ `
+},
+{
+ title:"名前を聞いた日",
+ text:`
+ <p>次の日も、その次の日も、俺は病院へ通った。</p>
+ <p>最初は会話も少なかった。俺が話しかけても、男の子は短く返事をするだけだった。</p>
+ <p>それでも、何日か経つと少しずつ変化が出てきた。</p>
+ <p>絵本を持っていくと、隣に座るようになった。お菓子を持っていくと、どれが好きか教えてくれた。</p>
+ <p>ある日、俺はふと思い出した。</p>
+ <p>「そういえば、名前を聞いてなかったな」</p>
+ <p>男の子は手元の本から顔を上げた。</p>
+ <p><b>Boykisser</b>「……Boykisser」</p>
+ <p>「それが名前？」</p>
+ <p><b>Boykisser</b>「家ではそう呼ばれてた。変でしょ」</p>
+ <p>「自分では気に入ってないの？」</p>
+ <p><b>Boykisser</b>「あんまり。普通の名前じゃないし」</p>
+ <p>「じゃあ、いつか一緒に考えようか」</p>
+ <p>男の子は少し驚いたように目を瞬かせた。</p>
+ <p><b>Boykisser</b>「……今はそれでいい」</p>
+ <p>「そっか」</p>
+ <p>それ以上、俺は聞かなかった。</p>
+ <p>名前を変えるかどうかも、過去を話すかどうかも、本人が決めればいい。そう思った。</p>
+ `
+},
+{
+ title:"少しずつ、ここで",
+ text:`
+ <p>退院の日が近づくにつれ、俺は病院の人たちと今後の生活について話し合うようになった。</p>
+ <p>俺たちはまだ子どもだった。俺一人の判断で何もかも決められるわけではない。必要な大人の支援や手続きを整え、Boykisserが安心して暮らせる場所を用意することになった。</p>
+ <p>家に来た日、Boykisserは玄関で立ち止まった。</p>
+ <p><b>Boykisser</b>「ここにいていいの？」</p>
+ <p>「うん。ここで一緒に暮らそう」</p>
+ <p>彼は靴を脱ぎ、部屋を見回した。何かを探すように視線が動いている。</p>
+ <p>「部屋はこっち。好きに使っていいよ」</p>
+ <p><b>Boykisser</b>「本当に？」</p>
+ <p>「本当」</p>
+ <p>その日の夕食は、簡単なスープとパンだった。</p>
+ <p>Boykisserは最初、遠慮して少しずつ食べていた。おかわりしていいと伝えると、しばらく迷ってから器を差し出した。</p>
+ <p><b>Boykisser</b>「……もう少し、いい？」</p>
+ <p>「もちろん」</p>
+ <p>食事の後、彼はソファの端に座っていた。俺がテレビをつけると、少しずつ距離を詰めてくる。</p>
+ <p>その夜、寝る前に彼は部屋の入口から顔を出した。</p>
+ <p><b>Boykisser</b>「おやすみ」</p>
+ <p>「おやすみ」</p>
+ <p>ドアが閉まる直前、彼の尻尾が小さく揺れた。</p>
+ `
+},
+{
+ title:"ふわふわの毛並み",
+ text:`
+ <p>一緒に暮らすようになってから、Boykisserは少しずつ自分の好きなものを教えてくれるようになった。</p>
+ <p>その一つが、服だった。</p>
+ <p>店に行くと、彼は可愛いデザインの服をよく見ていた。リボンのついたものや、柔らかい色の上着。気に入ったものを見つけても、最初は遠慮して手に取らない。</p>
+ <p>「それ、好きなの？」</p>
+ <p><b>Boykisser</b>「別に。ちょっと見てただけ」</p>
+ <p>「欲しいなら買えばいいじゃん」</p>
+ <p><b>Boykisser</b>「……ほんとに？」</p>
+ <p>「うん」</p>
+ <p>彼は嬉しそうに服を抱えた。</p>
+ <p>家に帰ってから、ソファで隣に座っていたBoykisserの頭を、俺は何となく撫でた。</p>
+ <p>白い毛は思っていたより柔らかかった。指が沈むような感触がして、毛並みに沿って撫でると、彼の耳がぴくりと動いた。</p>
+ <p><b>Boykisser</b>「ちょ、何？」</p>
+ <p>「いや、ふわふわだなって」</p>
+ <p><b>Boykisser</b>「や、やめろよー笑」</p>
+ <p>そう言いながらも、彼は本気で逃げようとはしなかった。頬が少し赤くなっている。</p>
+ <p>「嫌だった？」</p>
+ <p><b>Boykisser</b>「嫌とは言ってないだろ。なんか恥ずかしいんだよ」</p>
+ <p>「じゃあ、もう少しだけ」</p>
+ <p><b>Boykisser</b>「調子に乗るなって」</p>
+ <p>彼は俺の手を軽く押さえた。尻尾は隠しきれないほど楽しそうに揺れていた。</p>
+ `
+},
+{
+ title:"家族みたいな毎日",
+ text:`
+ <p>それから何年も、俺たちは同じ家で暮らした。</p>
+ <p>朝はどちらかが寝坊し、片方が急かす。食事の好みで揉めることもあれば、テレビのチャンネルを取り合うこともあった。</p>
+ <p>Boykisserは昔よりよく笑うようになった。俺の隣に座るのも、肩に寄りかかるのも、いつの間にか当たり前になっていた。</p>
+ <p>ある休日、俺がソファで本を読んでいると、Boykisserが隣にやってきた。</p>
+ <p><b>Boykisser</b>「そこ、詰めて」</p>
+ <p>「十分広いだろ」</p>
+ <p><b>Boykisser</b>「もっと近く」</p>
+ <p>彼は返事を待たずに隣へ座り、肩を寄せてきた。</p>
+ <p>「近すぎない？」</p>
+ <p><b>Boykisser</b>「いつものことじゃん」</p>
+ <p>確かにそうだった。</p>
+ <p>この頃の俺たちは、互いを大切な友達だと思っていた。家族に近い安心感があった。そこに恋愛感情はなかった。</p>
+ <p>それが変わるのは、ずっと先のことだった。</p>
+ `
+},
+{
+ title:"成人してから",
+ text:`
+ <p>年月が過ぎ、俺たちは大人になった。</p>
+ <p>Boykisserは相変わらず可愛い服を好んでいた。以前より自分の好みを隠さなくなり、外出先でも堂々と好きな服を選ぶ。</p>
+ <p>性格も少し変わった。昔の控えめなところは残っているが、冗談を言うことが増えた。時には、こちらが返事に困るような際どいことまで言う。</p>
+ <p><b>Boykisser</b>「ねえ、今こっち見てた？」</p>
+ <p>「見てない」</p>
+ <p><b>Boykisser</b>「嘘。絶対見てた」</p>
+ <p>「服が似合ってると思っただけ」</p>
+ <p><b>Boykisser</b>「へえ。そんなに俺のこと好き？」</p>
+ <p>「そういう意味じゃない」</p>
+ <p><b>Boykisser</b>「まだ何も言ってないけど？」</p>
+ <p>彼は笑った。俺が困るのを見て楽しんでいる。</p>
+ <p>けれど、最近はその笑顔を見ると妙に落ち着かなくなる。</p>
+ <p>昔から隣にいた相手なのに、ふとした瞬間に目で追ってしまう。肩に寄りかかられると、以前とは違う意味で意識してしまう。</p>
+ <p>俺はその気持ちに、まだ名前をつけられずにいた。</p>
+ `
+},
+{
+ title:"見覚えのある声",
+ text:`
+ <p>その日、俺たちは買い物の帰りだった。</p>
+ <p>店を出たところで、Boykisserの足が止まった。</p>
+ <p>「どうした？」</p>
+ <p>彼は答えなかった。耳が伏せられ、尻尾が身体に寄る。</p>
+ <p>少し離れた場所に、二人のケモノが立っていた。</p>
+ <p><b>兄弟</b>「……おい。Boykisserじゃないか」</p>
+ <p>Boykisserの表情から、いつもの余裕が消えた。</p>
+ <p><b>Boykisser</b>「……なんで、ここに」</p>
+ <p><b>兄弟</b>「久しぶりだな。ずいぶん変わったじゃないか」</p>
+ <p>兄弟の視線が、Boykisserの服装を上から下まで眺める。</p>
+ <p><b>兄弟</b>「相変わらずそんな格好をしてるのか。似合ってるとでも思ってる？」</p>
+ <p><b>Boykisser</b>「関係ないだろ」</p>
+ <p>声は強がっていたが、指先は震えていた。</p>
+ <p><b>兄弟</b>「まさか、お前が人間と暮らしてるとはな」</p>
+ <p>兄弟は俺を見た。俺は何も言えず、Boykisserの隣に立った。</p>
+ <p><b>兄弟</b>「お前、こいつに何も話してないのか？」</p>
+ <p><b>Boykisser</b>「やめろ」</p>
+ <p>その声は、今まで聞いたことがないほど弱かった。</p>
+ `
+},
+{
+ title:"聞きたくなかった過去",
+ text:`
+ <p>兄弟はBoykisserの制止を無視した。</p>
+ <p><b>兄弟</b>「こいつの昔のこと、知らないんだろ。家で何をされてたか」</p>
+ <p>「何の話だよ」</p>
+ <p><b>兄弟</b>「知らないなら教えてやるよ。こいつは昔から、家族に逆らえなかった」</p>
+ <p><b>Boykisser</b>「やめてって言ってるだろ……！」</p>
+ <p><b>兄弟</b>「嫌がってるのを面白がって、何度も無理やり触られた。嫌だと言っても聞いてもらえなかった。そういうことまであったんだよ」</p>
+ <p>俺は言葉を失った。</p>
+ <p><b>兄弟</b>「それなのに今は、可愛い服を着て、人間に甘えてる。昔のことなんてなかったみたいにな」</p>
+ <p><b>Boykisser</b>「違う……」</p>
+ <p>彼の耳は伏せたままだった。視線は地面に落ち、俺の方を見ようとしない。</p>
+ <p><b>兄弟</b>「どうせこいつにも気持ち悪がられるぞ」</p>
+ <p>「もうやめろ」</p>
+ <p>俺は兄弟の言葉を遮った。</p>
+ <p>兄弟は鼻で笑い、その場を離れていった。</p>
+ <p>残されたBoykisserは、しばらく動かなかった。</p>
+ <p><b>Boykisser</b>「……気持ち悪いよね」</p>
+ <p>「何が？」</p>
+ <p><b>Boykisser</b>「俺。家でも、あんなことがあって……俺って、気持ち悪かったよね」</p>
+ <p>「気持ち悪くない」</p>
+ <p>俺はすぐに答えた。</p>
+ <p>「お前は何も悪くない。嫌だと言ったのに無理やりされたなら、それはお前のせいじゃない」</p>
+ <p>Boykisserは唇を噛んだ。</p>
+ <p><b>Boykisser</b>「……そう言ってくれるんだ」</p>
+ <p>「当たり前だろ」</p>
+ <p>それでも彼の表情はすぐには晴れなかった。長い間抱えてきたものが、たった一言で消えるわけではない。</p>
+ <p>俺は無理に続きを聞かなかった。ただ、彼の隣を離れずにいた。</p>
+ `
+},
+{
+ title:"冗談のない抱擁",
+ text:`
+ <p>その夜、Boykisserはいつもより静かだった。</p>
+ <p>夕食の後もほとんど話さず、自分の部屋へ戻ろうとしていた。俺が声をかけると、彼は少し迷ってから振り返った。</p>
+ <p><b>Boykisser</b>「……今日、そっちで寝てもいい？」</p>
+ <p>「いいよ」</p>
+ <p>彼はゆっくり近づいてきた。そして、いつものようにふざけて抱きつくのではなく、確かめるように俺の背中へ腕を回した。</p>
+ <p>小さな身体が震えていた。</p>
+ <p>「大丈夫。ここにいるよ」</p>
+ <p><b>Boykisser</b>「……ごめん」</p>
+ <p>「謝らなくていい」</p>
+ <p>彼は俺の服を握った。</p>
+ <p><b>Boykisser</b>「忘れたいのに、急に思い出すんだ」</p>
+ <p>「うん」</p>
+ <p><b>Boykisser</b>「普通にしてたいのに、怖くなる」</p>
+ <p>声がかすれた。やがて、胸元に顔を埋めたまま泣き始めた。</p>
+ <p>俺は彼の背中に腕を回した。</p>
+ <p>何か気の利いた言葉を探したけれど、見つからなかった。だから、無理に話させず、ただ抱きしめていた。</p>
+ <p>しばらくして、彼の呼吸が少しずつ落ち着いた。</p>
+ <p><b>Boykisser</b>「……もう少し、このままでいて」</p>
+ <p>「もちろん」</p>
+ `
+},
+{
+ title:"いつもの調子",
+ text:`
+ <p>数日が過ぎた。</p>
+ <p>Boykisserは少しずつ普段の調子を取り戻していた。もちろん、何もかも元通りになったわけではない。時々、急に黙り込むこともある。</p>
+ <p>それでも、俺たちはいつもの生活を続けていた。</p>
+ <p>ある晩、俺がソファでくつろいでいると、Boykisserが隣にやってきた。</p>
+ <p><b>Boykisser</b>「ねえ」</p>
+ <p>「ん？」</p>
+ <p><b>Boykisser</b>「充電させて」</p>
+ <p>「スマホ？」</p>
+ <p><b>Boykisser</b>「違う。こっち」</p>
+ <p>彼はいつものように俺へ抱きついた。</p>
+ <p>昔から何度もあったハグだ。けれど、その日は妙に意識してしまった。</p>
+ <p>柔らかい毛並みが服越しに触れる。彼の頭が胸元に寄り、腕が背中に回る。</p>
+ <p>俺は自分の身体の変化に気づき、固まった。</p>
+ <p>Boykisserも、それに気づいたらしい。</p>
+ <p><b>Boykisser</b>「……あれ？」</p>
+ <p>「何でもない」</p>
+ <p><b>Boykisser</b>「もしかしてさ？」</p>
+ <p>彼は顔を上げ、俺の表情を覗き込んだ。</p>
+ <p><b>Boykisser</b>「いつもは平気そうな顔してるのに。そんなに俺のこと好きだった？」</p>
+ <p>「からかうなよ」</p>
+ <p><b>Boykisser</b>「えー、だって分かりやすいんだもん」</p>
+ <p>そう言って笑う彼の頬も赤くなっていた。耳の先が落ち着きなく動き、尻尾も小さく揺れている。</p>
+ <p>口では俺をからかっているのに、彼自身も照れているのが分かった。</p>
+ <p><b>Boykisser</b>「……まじかよ」</p>
+ <p>彼は小さくつぶやいた。</p>
+ <p>「何？」</p>
+ <p><b>Boykisser</b>「なんでもない。ちょっと、嬉しかっただけ」</p>
+ <p>彼はまた俺の胸元に顔を寄せた。</p>
+ <p>その夜、俺たちはまだ何も決めなかった。ただ、今までと同じハグが、少し違う意味を持ち始めたことだけは分かっていた。</p>
+ `
+},
+{
+ title:"二人の気持ち",
+ text:`
+ <p>あの夜から、俺たちの間には小さな変化が生まれた。</p>
+ <p>Boykisserは相変わらず俺をからかう。けれど、時々ふと黙ってこちらを見ていることがあった。</p>
+ <p>ある休日、二人で買い物から帰った後、俺は彼に話をした。</p>
+ <p>「少し話したいことがある」</p>
+ <p><b>Boykisser</b>「なに？ 急に真面目じゃん」</p>
+ <p>「俺、お前のことが好きなんだと思う」</p>
+ <p>彼の耳がぴんと立った。</p>
+ <p><b>Boykisser</b>「……それって、友達として？」</p>
+ <p>「違う。恋愛として」</p>
+ <p>彼はすぐには答えなかった。頬が少しずつ赤くなっていく。</p>
+ <p><b>Boykisser</b>「そっか。言っちゃったね」</p>
+ <p>「困らせたならごめん」</p>
+ <p><b>Boykisser</b>「困ってない」</p>
+ <p>彼は俺の手を取った。</p>
+ <p><b>Boykisser</b>「俺も、ずっと考えてた。昔から一緒だったから、これが何なのか分からなかったけど……今は分かる」</p>
+ <p>「Boykisser」</p>
+ <p><b>Boykisser</b>「俺も好きだよ」</p>
+ <p>その言葉を聞いて、胸の奥にあった緊張がほどけた。</p>
+ <p>彼は照れ隠しのように笑った。</p>
+ <p><b>Boykisser</b>「でも、これからもハグするからね。今さら禁止とか言わないでよ」</p>
+ <p>「言わないよ」</p>
+ <p><b>Boykisser</b>「じゃあ決まり」</p>
+ <p>彼はいつものように抱きついた。今度は、俺もその意味を知ったうえで抱きしめ返した。</p>
+ `
+},
+{
+ title:"ソファの夜",
+ text:`
+ <p>恋人になってから、俺たちは少しずつ新しい距離感を覚えていった。</p>
+ <p>ある夜、映画を見終わっても、Boykisserはソファから動こうとしなかった。</p>
+ <p><b>Boykisser</b>「ねえ、もうちょっと一緒にいようよ」</p>
+ <p>「もう遅いぞ」</p>
+ <p><b>Boykisser</b>「分かってる。でも、今日はここがいい」</p>
+ <p>彼は俺の肩に頭を乗せた。白い毛が頬に触れる。</p>
+ <p>俺は彼の顔を見た。彼もこちらを見ていた。</p>
+ <p>「キスしてもいい？」</p>
+ <p><b>Boykisser</b>「……聞くんだ」</p>
+ <p>「嫌ならしない」</p>
+ <p><b>Boykisser</b>「嫌じゃないよ」</p>
+ <p>短いキスを交わす。離れた後、Boykisserは目をそらした。</p>
+ <p><b>Boykisser</b>「今の、ちょっと恥ずかしい」</p>
+ <p>「俺も」</p>
+ <p>彼は小さく笑った。</p>
+ <p>その夜、二人は急がず、何度も互いの気持ちを確かめながら、ソファで寄り添って過ごした。触れられたくないところはないか、疲れていないか、何度も言葉にした。</p>
+ <p>やがて映画の音も止まり、部屋は静かになった。</p>
+ <p>Boykisserは俺の腕の中で目を閉じた。</p>
+ <p><b>Boykisser</b>「……ここ、落ち着く」</p>
+ <p>「俺も」</p>
+ <p>それは二人にとって、初めての夜だった。</p>
+ `
+},
+{
+ title:"二人だけの結婚",
+ text:`
+ <p>それから、さらに時間が過ぎた。</p>
+ <p>俺たちは一緒に暮らし、何度も季節を越えた。恋人になってからも、喧嘩をする日はある。くだらないことで笑う日もある。</p>
+ <p>ある日、俺は小さな箱を用意した。</p>
+ <p>「これ、受け取ってほしい」</p>
+ <p>Boykisserは箱を開けた。中には二つの指輪が入っている。</p>
+ <p><b>Boykisser</b>「……これって」</p>
+ <p>「法律上の結婚とは違う。けど、俺はお前とこれからも一緒にいたい。二人だけでも、誓いを交わしたいんだ」</p>
+ <p>Boykisserは指輪を見つめたまま、しばらく黙っていた。</p>
+ <p><b>Boykisser</b>「ずるいな。そんなの、断れるわけないじゃん」</p>
+ <p>「返事は？」</p>
+ <p><b>Boykisser</b>「もちろん。俺も一緒にいたい」</p>
+ <p>二人だけの小さな式をした。飾りつけも、立派な会場もない。互いの前に立ち、指輪を交換する。</p>
+ <p>「これからも一緒にいてください」</p>
+ <p><b>Boykisser</b>「こちらこそ。ずっと隣にいるよ」</p>
+ <p>彼は笑った。目元は少し潤んでいた。</p>
+ <p>式の後、家に帰ると、Boykisserはソファに座って俺を呼んだ。</p>
+ <p><b>Boykisser</b>「ねえ、こっち来て」</p>
+ <p>「どうした？」</p>
+ <p><b>Boykisser</b>「新婚なんだから、ハグくらいしてよ」</p>
+ <p>「それはいつもしてるだろ」</p>
+ <p><b>Boykisser</b>「今日は特別」</p>
+ <p>俺は彼を抱きしめた。</p>
+ <p>昔、雨の路地裏で出会った小さな男の子。あの日から、ずいぶん遠くまで来た。</p>
+ <p>これから先も、きっといろいろなことがある。過去が消えるわけではないし、毎日が完璧になるわけでもない。</p>
+ <p>それでも、帰る場所はここにある。</p>
+ <p>二人で選んだ、この場所に。</p>
+ `
+}
+];
+
+let current=0;
+const list=document.getElementById("chapterList");
+const title=document.getElementById("readerTitle");
+const meta=document.getElementById("readerMeta");
+const text=document.getElementById("readerText");
+const prev=document.getElementById("prev");
+const next=document.getElementById("next");
+
+function renderList(filter=""){
+ list.innerHTML="";
+ chapters.forEach((chapter,index)=>{
+  if(!chapter.title.includes(filter))return;
+  const button=document.createElement("button");
+  button.className="chapter-button"+(index===current?" selected":"");
+  button.innerHTML='<span class="chapter-no">'+String(index+1).padStart(2,"0")+'</span><span>'+chapter.title+'</span>';
+  button.addEventListener("click",()=>showChapter(index));
+  list.appendChild(button);
+ });
+}
+function showChapter(index){
+ current=index;
+ const chapter=chapters[index];
+ title.textContent=chapter.title;
+ meta.textContent="CHAPTER "+String(index+1).padStart(2,"0")+" / "+chapters.length;
+ text.innerHTML=chapter.text;
+ prev.disabled=index===0;
+ next.disabled=index===chapters.length-1;
+ renderList(document.getElementById("search").value);
+}
+prev.addEventListener("click",()=>{if(current>0)showChapter(current-1)});
+next.addEventListener("click",()=>{if(current<chapters.length-1)showChapter(current+1)});
+document.getElementById("search").addEventListener("input",e=>renderList(e.target.value.trim()));
+renderList();
+showChapter(0);
+
+let soundEnabled=true;
+let audioContext=null;
+function playUiSound(kind="tap"){
+ if(!soundEnabled)return;
+ try{
+  audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  const now=audioContext.currentTime;
+  const tones={tap:520,open:660,change:440};
+  osc.type="sine";
+  osc.frequency.setValueAtTime(tones[kind]||520,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(0.055,now+0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.11);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start(now);osc.stop(now+0.12);
+ }catch(e){console.warn("効果音を再生できませんでした",e);}
+}
+document.getElementById("sound-control").addEventListener("click",e=>{
+ soundEnabled=!soundEnabled;
+ e.currentTarget.textContent="効果音："+(soundEnabled?"ON":"OFF");
+ e.currentTarget.setAttribute("aria-pressed",String(soundEnabled));
+ if(soundEnabled)playUiSound("open");
+});
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>playUiSound("change")));
+document.getElementById("prev").addEventListener("click",()=>playUiSound("tap"));
+document.getElementById("next").addEventListener("click",()=>playUiSound("tap"));
+document.getElementById("chapterList").addEventListener("click",e=>{if(e.target.closest(".chapter-button"))playUiSound("open")});
+</script>
+<button id="sound-control" type="button" aria-pressed="true">効果音：ON</button>
+</body>
+</html>
