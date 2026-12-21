@@ -203,6 +203,18 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .relation-status{padding:11px 13px;border-radius:9px;background:rgba(150,125,170,.09);font-size:13px;line-height:1.7}
 @media(max-width:600px){.year-card summary{padding:12px}.year-content{padding:0 12px 14px}.relation-map{grid-template-columns:minmax(76px,1fr) minmax(82px,1.1fr) minmax(76px,1fr);gap:4px;padding:12px 0}.relation-avatar{width:42px;height:42px}.relation-person small{font-size:10px}.relation-link{font-size:10px}}
 
+/* 脇役の登場期間表示 */
+.relation-extra-wrap{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}
+.extra-label{display:block;font-size:11px;color:var(--muted);margin-bottom:9px}
+.relation-extras{display:flex;flex-wrap:wrap;gap:9px}
+.extra-character{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(150,125,170,.045);min-width:0}
+.extra-character>span:last-child{display:grid;gap:3px}
+.extra-character b{font-size:12px}
+.extra-character small{font-size:10px;color:var(--muted);line-height:1.4}
+.extra-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:800}
+.extra-avatar.medical{background:#e8f1f5;color:#426b7c}
+.extra-avatar.staff{background:#edf0e7;color:#64754e}
+.extra-avatar.sibling{background:#f5e7e7;color:#985b5b}
 </style>
 </head>
 <body>
@@ -312,6 +324,10 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
       <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>警戒・少しずつ安心</small></div>
      </div>
      <div class="relation-status">関係：出会ったばかり。主人公がBoykisserを助け、少しずつ心を開き始める。</div>
+     <div class="relation-extra-wrap"><span class="extra-label">この時期に登場</span><div class="relation-extras">
+      <div class="extra-character"><span class="extra-avatar medical">医</span><span><b>医師</b><small>第2話のみ／診察・説明を担当</small></span></div>
+      <div class="extra-character"><span class="extra-avatar staff">受</span><span><b>受付スタッフ</b><small>第2話のみ／病院で迎える</small></span></div>
+     </div></div>
     </div>
    </details>
    <details class="year-card">
@@ -360,6 +376,9 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
       <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>不安・信頼・安心</small></div>
      </div>
      <div class="relation-status">関係：互いにかけがえのない存在。Boykisserは主人公に弱さを見せ、主人公も自分の気持ちを意識する。</div>
+     <div class="relation-extra-wrap"><span class="extra-label">この時期に登場</span><div class="relation-extras">
+      <div class="extra-character"><span class="extra-avatar sibling">兄</span><span><b>Boykisserの兄弟</b><small>第8話〜第9話／再会し、過去を暴露する</small></span></div>
+     </div></div>
     </div>
    </details>
    <details class="year-card">
