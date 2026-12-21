@@ -1,7 +1,7 @@
 // Cloudflare Worker: Gemini-powered Boykisser SHOP assistant
 // Set GEMINI_API_KEY as a Worker Secret. Never put the key in GitHub or index.html.
 const ALLOWED_ORIGIN = "https://sh-fan2019.github.io";
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 function cors(origin) {
   const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
