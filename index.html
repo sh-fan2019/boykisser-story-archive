@@ -1048,10 +1048,10 @@ renderList();
     if(save.coins<p.price){say("shopGoodsResult","「ごめんね、コインが少し足りないみたい。また貯めてからおいで！」");return;}
     save.coins-=p.price;save.inventory.push(p.id);save.affinity+=1;safeSave();refresh();
     if(p.id==="specialMilk"){
-     say("shopGoodsResult","「あっ、それを買ってくれるの？ ちょっと待っててね！」");
+     say("shopGoodsResult","「えっ……それ、買うんだ？ う、うれしいけど……なんだか急に恥ずかしくなってきた……ちょっと待っててね！」<br><small>Boykisserは頬を赤くして目をそらした。耳は落ち着きなく動き、尻尾の先もそわそわ揺れている。</small>");
      const buttons=$("shopProducts");if(buttons)buttons.querySelectorAll("button").forEach(x=>x.disabled=true);
      window.setTimeout(()=>{
-      say("shopGoodsResult","「お待たせ！店の奥で急いで用意してきたよ。ちょっと走ったから汗かいちゃった……はい、Boykisser特製ミルク！」<br><small>少し変わった匂いがする。よく見ると、白い毛が何本か混ざっている。</small>");
+      say("shopGoodsResult","「お、お待たせ……！ 店の奥で急いで用意してきたよ。ちょっと走ったから汗かいちゃった……」<br><small>戻ってきたBoykisserは頬を赤らめ、少し息を弾ませている。こちらと目が合うと、また恥ずかしそうに視線をそらした。</small><br>「そんなにじっと見ないでよ……。はい、Boykisser特製ミルク。……なんか、君に買われると変に意識しちゃうんだよね」<br><small>ミルクからは少し変わった匂いがする。よく見ると、白い毛が何本か混ざっている。</small>");
       if(buttons)buttons.querySelectorAll("button").forEach(x=>x.disabled=false);
      },2500);
     }else{
