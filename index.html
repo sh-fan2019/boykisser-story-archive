@@ -534,6 +534,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
     <button class="shop-action-button" data-action="tea">一緒にお茶を飲む <small>10 C</small></button>
     <button class="shop-action-button" data-action="walk">店の外を一緒に散歩する <small>20 C</small></button>
     <button class="shop-action-button" data-action="gift">持ち物からプレゼントを渡す</button>
+    <button class="shop-action-button" data-action="pet">毛をなでる <small>頭や背中のふわふわした毛を優しくなでる</small></button>
     <button class="shop-action-button" data-action="rob">店のお金を強奪する <small>成功すればまとまったコイン。失敗すると罰金。</small></button>
     <button class="shop-action-button" data-action="intimate">二人きりで親密な時間を過ごす <small>成人同士・同意のある非描写の交流。お礼のコインがもらえる（10分に1回）</small></button>
    </div>
@@ -1080,7 +1081,16 @@ renderList();
   if(talk){const choices=replies[talk.dataset.talk]||replies.greeting;say("shopDialogue",choices[Math.floor(Math.random()*choices.length)]);save.affinity+=1;safeSave();refresh();return;}
   const action=e.target.closest("[data-action]");
   if(!action)return;
-  if(action.dataset.action==="help"){
+  if(action.dataset.action==="pet"){
+   const reactions=[
+    "「ん……ふふ、やっぱり君の手って落ち着くな」<br><small>頭をなでると、Boykisserの耳がぴくぴく動いた。白い毛はふんわり柔らかく、彼は気持ちよさそうに目を細めている。</small>",
+    "「そこ、気持ちいい……もうちょっとなでて？」<br><small>背中の毛並みに沿って手を動かすと、尻尾がゆっくり左右に揺れた。</small>",
+    "「ちょっとくすぐったいって……あはは！」<br><small>頬の横をなでると、Boykisserはくすぐったそうに肩をすくめた。それでも、嫌がる様子はなく笑っている。</small>",
+    "「ふわふわなのは自慢なんだ。君になでてもらえるのも、けっこう好きだよ」<br><small>彼は少し照れながら、なでやすいように頭を寄せてきた。</small>"
+   ];
+   save.affinity+=1;
+   say("shopActionResult",reactions[Math.floor(Math.random()*reactions.length)]);
+  }else if(action.dataset.action==="help"){
    const now=Date.now();if(now-save.lastHelp<300000){say("shopActionResult","「手伝ってくれてありがとう！次のお手伝いは、あと少し時間が経ってからお願いね」");return;}
    save.lastHelp=now;save.coins+=25;save.affinity+=2;say("shopActionResult","「助かったよ！お礼に25コインどうぞ。君って本当に頼りになるね」");
   }else if(action.dataset.action==="tea"){
