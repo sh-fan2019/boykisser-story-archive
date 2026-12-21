@@ -169,6 +169,40 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .boykisser-portrait img{display:block;width:100%;height:100%;object-fit:contain;}
 @media(max-width:700px){.boykisser-portrait{width:112px;height:180px;}}
 
+
+/* 年表・クリック式の関係図 */
+.timeline-note{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.year-list{display:grid;gap:12px}
+.year-card{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.year-card summary{list-style:none;display:flex;align-items:center;gap:13px;padding:15px;cursor:pointer;min-height:68px}
+.year-card summary::-webkit-details-marker{display:none}
+.year-card summary:hover{background:rgba(160,130,190,.07)}
+.year-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#eee7f4;color:#71538b;font-weight:800;font-size:13px}
+.year-heading{display:grid;gap:4px;min-width:0;flex:1}
+.year-heading b{font-size:15px}
+.year-heading small{color:var(--muted);font-size:12px}
+.year-arrow{font-size:20px;color:var(--muted);transition:transform .2s}
+.year-card[open] .year-arrow{transform:rotate(45deg)}
+.year-content{padding:0 16px 17px;border-top:1px solid var(--line)}
+.year-caption{font-size:13px;color:var(--muted);margin:14px 0}
+.relation-map{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1.3fr) minmax(90px,1fr);align-items:center;gap:8px;padding:15px 5px}
+.relation-person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
+.relation-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;border:2px solid #d8d0df}
+.relation-avatar.human{background:#e9edf5;color:#435779;border-color:#cbd5e5}
+.relation-avatar.boy{background:#f5eafa;color:#865d9d;border-color:#e4cfee}
+.relation-person b{font-size:13px}
+.relation-person small{font-size:11px;line-height:1.4;color:var(--muted)}
+.relation-link{display:flex;align-items:center;gap:5px;flex-direction:column;text-align:center;color:#806694;font-size:11px;line-height:1.4}
+.relation-link i{height:2px;width:100%;background:#b9a5c8;position:relative}
+.relation-link i:first-child:after,.relation-link i:last-child:before{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#9b80ad}
+.relation-link i:first-child:after{right:0}
+.relation-link i:last-child:before{left:0}
+.relation-link.romantic{color:#a45e7d}
+.relation-link.romantic i{background:#d69ab4}
+.relation-link.romantic i:after,.relation-link.romantic i:before{background:#c27d9b}
+.relation-status{padding:11px 13px;border-radius:9px;background:rgba(150,125,170,.09);font-size:13px;line-height:1.7}
+@media(max-width:600px){.year-card summary{padding:12px}.year-content{padding:0 12px 14px}.relation-map{grid-template-columns:minmax(76px,1fr) minmax(82px,1.1fr) minmax(76px,1fr);gap:4px;padding:12px 0}.relation-avatar{width:42px;height:42px}.relation-person small{font-size:10px}.relation-link{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -264,20 +298,96 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 </section>
 
 <section class="page" id="timeline">
- <h2>関係性年表</h2>
- <p class="sub">二人の関係が変化していく順番。</p>
- <div class="card timeline">
-  <div class="event"><h3>雨の日の出会い</h3><p>路地裏でBoykisserを見つけ、病院へ連れていく。</p></div>
-  <div class="event"><h3>病院と信頼</h3><p>見舞いを重ね、少しずつ信頼関係を築く。</p></div>
-  <div class="event"><h3>一緒の生活</h3><p>必要な支援と手続きを経て、同じ家を生活の拠点にする。</p></div>
-  <div class="event"><h3>幼少期</h3><p>友達であり、家族のような関係。恋愛感情はない。</p></div>
-  <div class="event"><h3>思春期</h3><p>互いに成長し、個人的な秘密も増えていく。</p></div>
-  <div class="event"><h3>成人後</h3><p>主人公がBoykisserへの恋愛感情に気づく。</p></div>
-  <div class="event"><h3>兄弟との再会</h3><p>兄弟の言葉によって過去が明かされる。</p></div>
-  <div class="event"><h3>恋人になる</h3><p>互いの気持ちを伝え合う。</p></div>
-  <div class="event"><h3>二人だけの結婚</h3><p>法的な婚姻ではなく、二人の誓いを交わす。</p></div>
- </div>
-</section>
+  <h2>関係性年表</h2>
+  <p class="sub">時期をタップすると、その頃の二人の関係図を確認できます。各項目には対応する本編の話数を表示しています。</p>
+  <p class="timeline-note">※本編で具体的な西暦は決まっていないため、出会いからの経過時期で整理しています。</p>
+  <div class="year-list">
+   <details class="year-card" open>
+    <summary><span class="year-icon">01</span><span class="year-heading"><b>出会いの年</b><small>第1話〜第3話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">雨の日の出会いから、名前を教えてもらうまで。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>助けたい・守りたい</small></div>
+      <div class="relation-link"><i></i><span>出会い／信頼の芽生え</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>警戒・少しずつ安心</small></div>
+     </div>
+     <div class="relation-status">関係：出会ったばかり。主人公がBoykisserを助け、少しずつ心を開き始める。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">02</span><span class="year-heading"><b>一緒に暮らし始めた頃</b><small>第4話〜第5話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">新しい家での生活が始まり、安心できる居場所ができていく。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>世話をする・支える</small></div>
+      <div class="relation-link"><i></i><span>同居／信頼</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>甘える・好みを見せる</small></div>
+     </div>
+     <div class="relation-status">関係：同じ家で暮らす大切な相手。Boykisserは少しずつ遠慮をなくしていく。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">03</span><span class="year-heading"><b>一緒に過ごした幼少期</b><small>第6話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">何年もの日常を重ね、家族のような距離になる。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>友達・家族のような存在</small></div>
+      <div class="relation-link"><i></i><span>長い日常／深い信頼</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>自然に甘える・安心</small></div>
+     </div>
+     <div class="relation-status">関係：親しい友達であり、家族に近い存在。まだ恋愛感情はない。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">04</span><span class="year-heading"><b>二人が成人した後</b><small>第7話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">大人になり、昔とは違う意識が少しずつ生まれる。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>特別な感情に戸惑う</small></div>
+      <div class="relation-link"><i></i><span>幼なじみから変化</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>冗談・からかい</small></div>
+     </div>
+     <div class="relation-status">関係：長年の友人。主人公はBoykisserを以前とは違う目で意識し始める。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">05</span><span class="year-heading"><b>兄弟との再会と、その後</b><small>第8話〜第11話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">過去を知られ、傷ついたBoykisserを主人公が支える。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>否定せず寄り添う</small></div>
+      <div class="relation-link"><i></i><span>支え合い／心の距離が変化</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>不安・信頼・安心</small></div>
+     </div>
+     <div class="relation-status">関係：互いにかけがえのない存在。Boykisserは主人公に弱さを見せ、主人公も自分の気持ちを意識する。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">06</span><span class="year-heading"><b>恋人になった頃</b><small>第12話〜第13話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">気持ちを伝え合い、恋人として新しい関係を築く。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>恋愛感情・愛情</small></div>
+      <div class="relation-link romantic"><i></i><span>両想い／恋人</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>恋愛感情・愛情</small></div>
+     </div>
+     <div class="relation-status">関係：恋人同士。互いの気持ちや境界を確かめながら、二人らしい距離を見つけていく。</div>
+    </div>
+   </details>
+   <details class="year-card">
+    <summary><span class="year-icon">07</span><span class="year-heading"><b>さらに年月が過ぎて</b><small>第14話</small></span><span class="year-arrow">＋</span></summary>
+    <div class="year-content">
+     <p class="year-caption">これからも一緒にいることを誓い、二人だけの式を挙げる。</p>
+     <div class="relation-map">
+      <div class="relation-person"><span class="relation-avatar human">主</span><b>主人公</b><small>生涯を共にしたい</small></div>
+      <div class="relation-link romantic"><i></i><span>二人だけの誓い</span><i></i></div>
+      <div class="relation-person"><span class="relation-avatar boy">B</span><b>Boykisser</b><small>生涯を共にしたい</small></div>
+     </div>
+     <div class="relation-status">関係：恋人から、これからの人生を共に歩むと誓い合う二人へ。</div>
+    </div>
+   </details>
+  </div>
+ </section>
 
 <section class="page" id="if">
  <h2>IF設定集</h2>
