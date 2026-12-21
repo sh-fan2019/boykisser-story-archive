@@ -1064,6 +1064,17 @@ renderList();
    card.append(h,d,b);area.append(card);
   });
  };
+ function showGiftChooser(){
+  const area=$("shopActionResult");
+  if(!save.inventory.length){say("shopActionResult","「プレゼント？何か持ってきてくれたの？持ち物を確認してみてね」");return;}
+  area.innerHTML="<b>Boykisser</b><p>「えっ、プレゼント？どれをくれるの？選んでみて！」</p><div class='shop-gift-choices' style='display:grid;gap:8px;margin-top:12px'></div>";
+  const choices=area.querySelector(".shop-gift-choices");
+  save.inventory.forEach((id,index)=>{
+   const p=products.find(x=>x.id===id);if(!p)return;
+   const b=document.createElement("button");b.type="button";b.className="shop-action-button";b.textContent=p.name+" を渡す";
+   b.addEventListener("click",()=>giveGift(index));choices.append(b);
+  });
+ }
  function giveGift(index){
   const id=save.inventory[index];const p=products.find(x=>x.id===id);if(!p)return;
   if(id==="specialMilk"){
@@ -1133,8 +1144,7 @@ renderList();
    if(save.coins<20){say("shopActionResult","「散歩代が少し足りないみたい。お手伝いで貯めてみる？」");return;}
    save.coins-=20;save.affinity+=3;say("shopActionResult","「外の空気って気持ちいいね。君と歩いてると、いつもの道も楽しいよ」");
   }else if(action.dataset.action==="gift"){
-   if(!save.inventory.length){say("shopActionResult","「プレゼント？ふふ、気持ちだけでもうれしいよ。何か買ってきてくれたら、もっと喜ぶけどね」");return;}
-   giveGift(0);return;
+   showGiftChooser();return;
   }else if(action.dataset.action==="rob"){
    if(Math.random()<0.6){
     const gain=30+Math.floor(Math.random()*41);save.coins+=gain;save.affinity=Math.max(0,save.affinity-3);
