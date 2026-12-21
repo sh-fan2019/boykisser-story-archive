@@ -116,8 +116,54 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  .story-text{font-size:15px}
 }
 
-#sound-control{position:fixed;right:18px;bottom:18px;z-index:20;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 16px;box-shadow:0 5px 20px #302b3818;cursor:pointer;font-weight:bold}
-#sound-control:hover{background:var(--pale)}
+/* ===== PC / tablet / mobile responsive layout ===== */
+.wrap, main { width: min(100% - 36px, 1120px); }
+.page#story > .grid {
+  grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.6fr);
+  align-items: start;
+}
+#chapterList {
+  max-height: min(72vh, 820px);
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.reader { min-width: 0; }
+.story-text { overflow-wrap: anywhere; }
+@media (min-width: 1100px) {
+  header { padding-top: 78px; padding-bottom: 60px; }
+  main { margin-top: 42px; }
+  .card { padding: 26px; }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .wrap, main { width: min(100% - 32px, 900px); }
+  .page#story > .grid {
+    grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.35fr);
+    gap: 12px;
+  }
+  .reader { padding: 24px; }
+}
+@media (max-width: 700px) {
+  .wrap, main { width: 100%; }
+  header { padding: 42px 18px 32px; }
+  main { margin: 22px auto; padding: 0 14px 48px; }
+  .grid, .page#story > .grid { grid-template-columns: minmax(0, 1fr); }
+  #chapterList { max-height: 300px; }
+  .reader { padding: 20px 16px; }
+  .reader h2 { font-size: 21px; }
+  .story-text { font-size: 15px; line-height: 2.15; }
+  .nav-inner { gap: 3px; padding: 7px 8px; }
+  .nav-btn { padding: 9px 12px; font-size: 13px; }
+  .profile { align-items: flex-start; }
+  .portrait { width: 68px; height: 84px; }
+  .reader-controls button { padding: 10px 13px; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 27px; }
+  h2 { font-size: 22px; }
+  .card { padding: 15px; }
+  .chapter-button { padding: 11px 12px; gap: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -216,26 +262,15 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  <h2>関係性年表</h2>
  <p class="sub">二人の関係が変化していく順番。</p>
  <div class="card timeline">
-  <div class="event"><h3>雨の日の出会い</h3><p>路地裏でBoykisserを見つけ、パンと上着を渡す。</p></div>
-  <div class="event"><h3>病院へ向かう</h3><p>本人の意思を確かめながら、ケモノを診察できる病院へ連れていく。</p></div>
-  <div class="event"><h3>病院での診察</h3><p>脱水や栄養不足、冷えの治療を受ける。医師は本人の秘密を守る。</p></div>
-  <div class="event"><h3>見舞いの日々</h3><p>本や食べ物を持って通い、少しずつ信頼を築く。</p></div>
-  <div class="event"><h3>名前を聞く</h3><p>「Boykisser」と呼ばれていることを知る。</p></div>
-  <div class="event"><h3>退院後の居場所</h3><p>必要な支援と手続きを経て、安心して暮らせる場所を整える。</p></div>
-  <div class="event"><h3>一緒の生活</h3><p>同じ家で暮らし始め、日常を少しずつ共有する。</p></div>
-  <div class="event"><h3>好きな服</h3><p>可愛い服を自分で選び、好みを隠さなくなる。</p></div>
-  <div class="event"><h3>毛並みを撫でる</h3><p>主人公が頭を撫で、Boykisserは照れながらも嫌がらない。</p></div>
-  <div class="event"><h3>家族のような毎日</h3><p>友達であり、家族のような関係を築く。恋愛感情はまだない。</p></div>
-  <div class="event"><h3>思春期</h3><p>それぞれ成長し、互いに知らない時間や秘密も増えていく。</p></div>
-  <div class="event"><h3>成人</h3><p>二人とも大人になり、関係性にも少しずつ変化が生まれる。</p></div>
-  <div class="event"><h3>兄弟との再会</h3><p>Boykisserが過去を知る兄弟と偶然再会する。</p></div>
-  <div class="event"><h3>隠していた過去</h3><p>兄弟の侮辱によって、Boykisserが隠していた過去が明かされる。</p></div>
-  <div class="event"><h3>冗談のない抱擁</h3><p>その夜、Boykisserは主人公に抱きついて泣く。</p></div>
-  <div class="event"><h3>いつものハグ</h3><p>数日後、いつものハグが二人にとって違う意味を持ち始める。</p></div>
-  <div class="event"><h3>互いの気持ち</h3><p>成人した二人が恋愛感情を確かめ、交際を始める。</p></div>
-  <div class="event"><h3>恋人としての日々</h3><p>キスを交わし、互いのペースを大切にしながら過ごす。</p></div>
-  <div class="event"><h3>ソファの夜</h3><p>二人が初めて一緒に過ごす夜。舞台は寝室ではなくリビングのソファ。</p></div>
-  <div class="event"><h3>二人だけの結婚</h3><p>指輪を交換し、法的な婚姻とは別に二人だけの誓いを交わす。</p></div>
+  <div class="event"><h3>雨の日の出会い</h3><p>路地裏でBoykisserを見つけ、病院へ連れていく。</p></div>
+  <div class="event"><h3>病院と信頼</h3><p>見舞いを重ね、少しずつ信頼関係を築く。</p></div>
+  <div class="event"><h3>一緒の生活</h3><p>必要な支援と手続きを経て、同じ家を生活の拠点にする。</p></div>
+  <div class="event"><h3>幼少期</h3><p>友達であり、家族のような関係。恋愛感情はない。</p></div>
+  <div class="event"><h3>思春期</h3><p>互いに成長し、個人的な秘密も増えていく。</p></div>
+  <div class="event"><h3>成人後</h3><p>主人公がBoykisserへの恋愛感情に気づく。</p></div>
+  <div class="event"><h3>兄弟との再会</h3><p>兄弟の言葉によって過去が明かされる。</p></div>
+  <div class="event"><h3>恋人になる</h3><p>互いの気持ちを伝え合う。</p></div>
+  <div class="event"><h3>二人だけの結婚</h3><p>法的な婚姻ではなく、二人の誓いを交わす。</p></div>
  </div>
 </section>
 
@@ -697,38 +732,6 @@ next.addEventListener("click",()=>{if(current<chapters.length-1)showChapter(curr
 document.getElementById("search").addEventListener("input",e=>renderList(e.target.value.trim()));
 renderList();
 showChapter(0);
-
-let soundEnabled=true;
-let audioContext=null;
-function playUiSound(kind="tap"){
- if(!soundEnabled)return;
- try{
-  audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  const now=audioContext.currentTime;
-  const tones={tap:520,open:660,change:440};
-  osc.type="sine";
-  osc.frequency.setValueAtTime(tones[kind]||520,now);
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(0.055,now+0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.11);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start(now);osc.stop(now+0.12);
- }catch(e){console.warn("効果音を再生できませんでした",e);}
-}
-document.getElementById("sound-control").addEventListener("click",e=>{
- soundEnabled=!soundEnabled;
- e.currentTarget.textContent="効果音："+(soundEnabled?"ON":"OFF");
- e.currentTarget.setAttribute("aria-pressed",String(soundEnabled));
- if(soundEnabled)playUiSound("open");
-});
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>playUiSound("change")));
-document.getElementById("prev").addEventListener("click",()=>playUiSound("tap"));
-document.getElementById("next").addEventListener("click",()=>playUiSound("tap"));
-document.getElementById("chapterList").addEventListener("click",e=>{if(e.target.closest(".chapter-button"))playUiSound("open")});
 </script>
-<button id="sound-control" type="button" aria-pressed="true">効果音：ON</button>
 </body>
 </html>
