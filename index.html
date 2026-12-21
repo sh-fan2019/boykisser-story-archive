@@ -215,6 +215,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .extra-avatar.medical{background:#e8f1f5;color:#426b7c}
 .extra-avatar.staff{background:#edf0e7;color:#64754e}
 .extra-avatar.sibling{background:#f5e7e7;color:#985b5b}
+
+.work-grid{align-items:stretch}.work-card{display:flex;flex-direction:column;gap:7px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}.work-card:hover{transform:translateY(-2px);border-color:var(--purple)}.work-card h3{margin:4px 0}.work-card p{margin:0 0 8px;color:var(--muted);font-size:14px}.work-category{font-size:11px;letter-spacing:1px;color:var(--purple);font-weight:bold}.work-badge{align-self:flex-start;padding:3px 9px;border-radius:20px;background:#eee8f5;color:#6c5985;font-size:11px;font-weight:bold}.work-badge.r18{background:#fae4e4;color:#a32929}.work-open{margin-top:auto;padding-top:10px;color:var(--purple);font-size:13px;font-weight:bold}.rating-note{font-size:12px;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
@@ -233,7 +235,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
   <button class="nav-btn" data-page="characters">人物設定</button>
   <button class="nav-btn" data-page="story">小説を読む</button>
   <button class="nav-btn" data-page="timeline">年表</button>
-  <button class="nav-btn" data-page="if">IF設定</button>
+  <button class="nav-btn" data-page="if">IF作品</button>
+  <button class="nav-btn" data-page="other">その他の作品</button>
  </div>
 </nav>
 
@@ -266,9 +269,9 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
   <div class="card">
    <div class="profile">
     <div class="portrait boykisser-portrait"><img src="assets/boykisser-standing.svg" alt="Boykisserの全身立ち絵"></div>
-    <div><h3>Boykisser</h3><span class="muted">男性・ケモノ</span></div>
+    <div><h3>Boykisser</h3><span class="muted">本名：ニコラス（Nicholas）／男性・ケモノ</span></div>
    </div>
-   <p>白い毛並み、猫耳、尻尾を持つ小柄で華奢な男性。女性的で可愛い服装を好む。</p>
+   <p>本名はニコラス（Nicholas）。「Boykisser」は普段使っている呼び名で、「ミロ」は本人が自分のために選んだ別名・愛称。白い毛並み、猫耳、尻尾を持つ小柄で華奢な男性。女性的で可愛い服装を好む。</p>
    <p>明るく、からかい好き。親しい相手にはよくハグをする。猫らしさは耳や尻尾、仕草で表現し、猫語は使わない。</p>
    <p>幼少期は素直で控えめ。成人後は軽口や少し際どい冗談も言うようになる。</p>
    <span class="pill">白い毛並み</span><span class="pill">猫耳</span><span class="pill">尻尾</span><span class="pill">femboy</span>
@@ -409,14 +412,22 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
  </section>
 
 <section class="page" id="if">
- <h2>IF設定集</h2>
- <p class="sub">本編とは別の世界線。</p>
- <div class="grid">
-  <div class="card">
-   <h3>スクール水着IF</h3>
-   <p>成人したBoykisserが紺色のスクール水着を着てみる別世界線。白い毛並みや耳、尻尾は通常どおり。</p>
-  </div>
-  </div>
+ <h2>IF作品</h2>
+ <p class="sub">本編とは異なる条件から始まる、独立した別世界線の短編小説。</p>
+ <div class="grid work-grid">
+  <a class="card work-card" href="if/01/"><span class="work-category">IF 01</span><h3>人間の欲望が強かったら</h3><p>主人公の欲求が本編より強かった世界。二人は気持ちをどう伝え合うのか。</p><span class="work-badge">恋愛・全年齢</span><span class="work-open">作品を読む →</span></a>
+  <a class="card work-card" href="if/02/"><span class="work-category">IF 02</span><h3>人間もケモノだったら</h3><p>主人公もケモノとして生まれた世界。似ている二人の、違うところ。</p><span class="work-badge">日常・恋愛</span><span class="work-open">作品を読む →</span></a>
+  <a class="card work-card" href="if/03/"><span class="work-category">IF 03</span><h3>兄弟が優しかったら</h3><p>兄弟が過去を認め、Boykisser自身の意思を尊重しようとする世界。</p><span class="work-badge">家族・再生</span><span class="work-open">作品を読む →</span></a>
+  <div class="card work-card"><span class="work-category">IF 04</span><h3>スクール水着IF</h3><p>成人したBoykisserが紺色のスクール水着を着てみる別世界線。</p><span class="work-badge">衣装・全年齢</span><span class="work-open">設定のみ</span></div>
+ </div>
+</section>
+<section class="page" id="other">
+ <h2>その他の作品</h2>
+ <p class="sub">Boykisser本編とは別の、ケモノが登場する小説。</p>
+ <div class="grid work-grid">
+  <a class="card work-card" href="other/01/"><span class="work-category">ケモノ恋愛小説</span><h3>義兄のことを、好きになった</h3><p>人間の弟が、家族として暮らすケモノの義兄に恋愛感情を抱く物語。二人とも成人済み。</p><span class="work-badge">恋愛・全年齢</span><span class="work-open">作品を読む →</span></a>
+ </div>
+ <p class="rating-note">作品セレクト画面では、官能作品・成人向け作品に「R18」バッジを表示します。現在の掲載作品にR18作品はありません。</p>
 </section>
 
 </main>
