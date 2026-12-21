@@ -234,6 +234,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 <nav>
  <div class="nav-inner">
   <button class="nav-btn active" data-page="home">トップ</button>
+  <button class="nav-btn" data-page="archive">作品資料室</button>
   <button class="nav-btn" data-page="characters">人物設定</button>
   <button class="nav-btn" data-page="story">小説を読む</button>
   <button class="nav-btn" data-page="timeline">年表</button>
@@ -245,8 +246,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 <main>
 
 <section class="page active" id="home">
- <h2>作品資料室</h2>
- <p class="sub">本編と別世界線の設定を整理したアーカイブ。</p>
+ <h2>トップ</h2>
+ <p class="sub">Boykisserのいる生活へようこそ。</p>
  <div class="grid">
   <div class="card">
    <h3>作品について</h3>
@@ -262,11 +263,40 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
   <h3>読書について</h3>
   <p>「小説を読む」から章を選択してください。本文は章ごとに表示され、前後の章へ移動できます。</p>
  </div>
+ <button class="card work-card home-work-button nav-btn" data-page="archive" type="button" style="width:100%;text-align:left;margin-bottom:22px">
+  <span class="work-category">STORY ARCHIVE</span><h3>作品資料室を開く</h3>
+  <p>作品概要、人物設定、世界観、年表、本編・IF・その他の作品をまとめた資料ページ。</p>
+  <span class="work-open">資料室を見る →</span>
+ </button>
  <h2 class="home-section-heading">作品セレクト</h2>
  <p class="sub">本編以外の小説も、ここから選べます。</p>
  <div class="grid work-grid home-work-grid">
   <button class="card work-card home-work-button nav-btn" data-page="if" type="button"><span class="work-category">ALTERNATE UNIVERSE</span><h3>IF作品</h3><p>設定が変わった、もうひとつのBoykisserたちの物語。</p><span class="work-open">IF作品を見る →</span></button>
   <button class="card work-card home-work-button nav-btn" data-page="other" type="button"><span class="work-category">OTHER STORIES</span><h3>その他の作品</h3><p>Boykisser本編とは別の、ケモノが登場する小説。</p><span class="work-open">その他の作品を見る →</span></button>
+ </div>
+</section>
+
+<section class="page" id="archive">
+ <h2>作品資料室</h2>
+ <p class="sub">『Boykisserのいる生活』に関する作品情報・設定・物語をまとめた総合アーカイブ。</p>
+ <div class="card">
+  <span class="work-category">MAIN STORY</span>
+  <h3>作品概要</h3>
+  <p>人間の主人公と、白い毛並みを持つ男性ケモノ・Boykisser（本名：ニコラス）の物語。</p>
+  <p>雨の日の出会いから始まり、家族のように過ごした幼少期、成人後の関係の変化、過去との向き合い、そして互いを人生のパートナーとして選ぶまでを描く。</p>
+ </div>
+ <h3>資料カテゴリ</h3>
+ <div class="grid work-grid">
+  <button class="card work-card home-work-button nav-btn" data-page="characters" type="button"><span class="work-category">CHARACTER FILES</span><h3>人物設定資料</h3><p>Boykisser、主人公、兄弟など、登場人物のプロフィールと関係。</p><span class="work-open">人物設定を開く →</span></button>
+  <button class="card work-card home-work-button nav-btn" data-page="timeline" type="button"><span class="work-category">CHRONOLOGY</span><h3>関係性年表</h3><p>出会いから現在まで、二人の関係がどう変化したか。</p><span class="work-open">年表を開く →</span></button>
+  <button class="card work-card home-work-button nav-btn" data-page="story" type="button"><span class="work-category">MAIN NOVEL</span><h3>本編小説</h3><p>本編の各話を選んで読む。</p><span class="work-open">本編を読む →</span></button>
+  <button class="card work-card home-work-button nav-btn" data-page="if" type="button"><span class="work-category">ALTERNATE UNIVERSE</span><h3>IF作品</h3><p>本編とは異なる設定・展開の別世界線。</p><span class="work-open">IF作品を見る →</span></button>
+  <button class="card work-card home-work-button nav-btn" data-page="other" type="button"><span class="work-category">OTHER STORIES</span><h3>その他のケモノ小説</h3><p>Boykisser本編以外のケモノが登場する物語。</p><span class="work-open">その他の作品を見る →</span></button>
+ </div>
+ <div class="card">
+  <h3>世界観・設定について</h3>
+  <p>本編の基本設定は人物設定と年表に整理しています。別世界線の設定は各IF作品のページで確認できます。</p>
+  <p class="rating-note">成人向け作品を追加する場合は、作品一覧にR18表記を付けて区別します。</p>
  </div>
 </section>
 
