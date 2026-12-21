@@ -1049,7 +1049,7 @@ renderList();
    const b=document.createElement("button");b.type="button";b.textContent="購入する";
    b.addEventListener("click",()=>{
     if(save.coins<p.price){say("shopGoodsResult","「ごめんね、コインが少し足りないみたい。また貯めてからおいで！」");return;}
-    save.coins-=p.price;save.inventory.push(p.id);save.affinity+=1;safeSave();refresh();
+    save.coins-=p.price;save.inventory.push(p.id);save.affinity+=(p.id==="specialMilk"?5:1);safeSave();refresh();
     if(p.id==="specialMilk"){
      say("shopGoodsResult","「えっ……それ、買うんだ？ う、うれしいけど……なんだか急に恥ずかしくなってきた……ちょっと待っててね！」<br><small>Boykisserは頬を赤くして目をそらした。耳は落ち着きなく動き、尻尾の先もそわそわ揺れている。</small>");
      const buttons=$("shopProducts");if(buttons)buttons.querySelectorAll("button").forEach(x=>x.disabled=true);
@@ -1066,8 +1066,37 @@ renderList();
  };
  function giveGift(index){
   const id=save.inventory[index];const p=products.find(x=>x.id===id);if(!p)return;
-  save.inventory.splice(index,1);save.affinity+=5;safeSave();refresh();
-  say("shopActionResult","「えっ、僕にくれるの？"+p.name+"……ありがとう！大切にするね」");
+  save.inventory.splice(index,1);
+  const giftReactions={
+   tea:[
+    "「わっ、ミルクティーだ！ちょうど甘いものが欲しかったんだ。君、気が利くね」<br><small>Boykisserは両手でカップを包み、嬉しそうに一口飲んだ。</small>",
+    "「これ好き！……えへへ、君と一緒に飲んでもいい？」<br><small>彼はカップを大事そうに抱えて、尻尾をゆらゆら揺らした。</small>"
+   ],
+   specialMilk:[
+    "「えっ、またこれを僕に？……なんだか自分のことをプレゼントされたみたいで変な感じ」<br><small>Boykisserは頬を赤くし、瓶を胸元に抱えた。</small>",
+    "「これ、僕の特製ミルクだよね……？君が選んでくれたって思うと、ちょっと照れるな」<br><small>耳を伏せながらも、彼は嬉しそうに笑った。</small>"
+   ],
+   ribbon:[
+    "「このリボン、色がすっごくかわいい！どこにつけようかな」<br><small>Boykisserはさっそく髪の横に当てて、鏡を探し始めた。</small>",
+    "「ピンク！僕の好きな色、覚えててくれたんだ」<br><small>彼はリボンを大切そうに指先でなぞった。</small>"
+   ],
+   cookie:[
+    "「肉球クッキーだ！食べるのもったいないくらいかわいいね」<br><small>一つ頬張ると、Boykisserの耳がぴんと立った。</small>",
+    "「半分こしよ！君の分もあるよ」<br><small>彼はクッキーを二つに分けて、片方をこちらへ差し出した。</small>"
+   ],
+   plush:[
+    "「わあ……ふわふわ！この子、僕に似てる？」<br><small>Boykisserはぬいぐるみを抱きしめ、頬をすり寄せた。</small>",
+    "「この子をお店に飾ろうかな。それとも、寝るとき一緒にしようかな……迷う！」<br><small>尻尾を大きく揺らしながら、ぬいぐるみを眺めている。</small>"
+   ],
+   flowers:[
+    "「花束！？きれい……お店に飾ったら、毎日君を思い出せるね」<br><small>Boykisserは花の香りをそっと確かめ、柔らかく微笑んだ。</small>",
+    "「僕に？ありがとう。枯れないように、大切に飾るね」<br><small>彼は花束を抱え、少し照れくさそうに目を細めた。</small>"
+   ]
+  };
+  const choices=giftReactions[id]||["「僕にくれるの？ありがとう！大切にするね」"];
+  save.affinity+=(id==="specialMilk"?8:5);
+  safeSave();refresh();
+  say("shopActionResult",choices[Math.floor(Math.random()*choices.length)]);
  }
  root.addEventListener("click",e=>{
   const tab=e.target.closest("[data-shop-tab]");
