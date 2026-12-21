@@ -725,7 +725,6 @@ prev.addEventListener("click",()=>{if(current>0)showChapter(current-1)});
 next.addEventListener("click",()=>{if(current<chapters.length-1)showChapter(current+1)});
 document.getElementById("search").addEventListener("input",e=>renderList(e.target.value.trim()));
 renderList();
-showChapter(0);
 </script>
 </body>
 </html>
