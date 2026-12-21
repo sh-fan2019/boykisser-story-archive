@@ -718,14 +718,8 @@ function renderList(filter=""){
  });
 }
 function showChapter(index){
- current=index;
- const chapter=chapters[index];
- title.textContent=chapter.title;
- meta.textContent="CHAPTER "+String(index+1).padStart(2,"0")+" / "+chapters.length;
- text.innerHTML=chapter.text;
- prev.disabled=index===0;
- next.disabled=index===chapters.length-1;
- renderList(document.getElementById("search").value);
+ const chapterPath="story/"+String(index+1).padStart(2,"0")+"/";
+ window.location.href=chapterPath;
 }
 prev.addEventListener("click",()=>{if(current>0)showChapter(current-1)});
 next.addEventListener("click",()=>{if(current<chapters.length-1)showChapter(current+1)});
