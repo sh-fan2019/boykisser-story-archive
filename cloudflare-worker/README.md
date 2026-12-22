@@ -1,4 +1,4 @@
-# Boykisser SHOP AI（Gemini + Cloudflare Workers）
+# Sissy SHOP AI（Gemini + Cloudflare Workers）
 
 このフォルダの `worker.js` が、Gemini APIキーをブラウザに公開せずにAI会話を中継します。
 
@@ -10,8 +10,8 @@
 4. 作成したWorkerの Settings → Variables and Secrets → Add を開きます。
 5. Typeを **Secret** にし、Nameに `GEMINI_API_KEY`、Valueに手順1で作ったキーを貼り付けて保存・Deployします。APIキーをチャットやGitHubに貼らないでください。
 6. Workerの Overviewに表示される `https://....workers.dev` のURLをコピーします。
-7. BoykisserのSHOPを開き、「会話する」→「AI接続設定」にWorker URLを貼り、「接続先を保存」を押します。
-8. 入力欄からBoykisserに話しかけます。
+7. SissyのSHOPを開き、「会話する」→「AI接続設定」にWorker URLを貼り、「接続先を保存」を押します。
+8. 入力欄からSissyに話しかけます。
 
 ## 補足
 
